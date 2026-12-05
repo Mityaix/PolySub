@@ -3,15 +3,17 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PolySub — Dual Subtitles & Vocabulary Builder for YouTube, SVT Play, UR Play and HDrezka</title>
-    <meta name="description" content="PolySub is a free Chrome extension: dual subtitles, click-to-translate words, pronunciation and spaced-repetition flashcards for YouTube, SVT Play, UR Play and HDrezka. No account, data stays in your browser." />
-    <meta name="theme-color" content="#141414" />
-    <meta property="og:title" content="PolySub — learn languages from the videos you watch" />
-    <meta property="og:description" content="Dual subtitles, instant word translation and flashcards on YouTube, SVT Play, UR Play and HDrezka. Free, no account, local-first." />
-    <meta property="og:type" content="website" />
-    <link rel="icon" type="image/png" href="../icons/icon48.png" />
+    <title>PolySub — Interactive Dual Subtitles & Vocabulary Builder for YouTube</title>
+    <style>
+/* Запасные токены: если ../tokens.css подключён, он их переопределит */
+:root{--ps-bg:#0f0f10;--ps-surface:#181819;--ps-inset:#212123;--ps-hover:#2b2b2e;--ps-border:#2a2a2d;--ps-border-strong:#3a3a3e;--ps-text:#f4f4f5;--ps-text-2:#c4c4c8;--ps-text-muted:#8e8e95;--ps-accent:#fbbf24;--ps-accent-strong:#fcd34d;--ps-on-accent:#1a1300;--ps-ok:#4ade80;--ps-shadow:0 12px 32px rgba(0,0,0,.45);--ps-font:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+[data-theme="light"]{--ps-bg:#faf8f3;--ps-surface:#fff;--ps-inset:#f1eee6;--ps-hover:#e8e4d8;--ps-border:#e6e1d3;--ps-border-strong:#d6d0be;--ps-text:#1b1a17;--ps-text-2:#4a483f;--ps-text-muted:#7a766a;--ps-accent:#d97706;--ps-accent-strong:#b45309;--ps-on-accent:#fff;--ps-shadow:0 12px 32px rgba(60,40,0,.12)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" />
     <link rel="stylesheet" href="../tokens.css" />
     <link rel="stylesheet" href="landing.css" />
+    <link rel="stylesheet" href="landing-plus.css" />
 </head>
 <body>
 
@@ -23,11 +25,9 @@
         </a>
 
         <nav class="main-nav">
-            <a href="#demo" data-i18n="nav.demo">Interactive Demo</a>
+            <a href="#sites" data-i18n="nav.demo">Demo &amp; sites</a>
             <a href="#features" data-i18n="nav.features">Features</a>
-            <a href="#sites" data-i18n="nav.sites">Supported sites</a>
             <a href="#workflow" data-i18n="nav.workflow">How It Works</a>
-            <a href="#faq" data-i18n="nav.faq">FAQ</a>
             <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
         </nav>
 
@@ -40,7 +40,6 @@
             </select>
             <button id="themeBtn" class="icon-ctrl" type="button" title="Toggle theme" aria-label="Toggle theme">☀️</button>
             <a href="#install" class="btn btn-primary btn-sm" data-i18n="nav.install">Add to Chrome</a>
-            <button id="menuBtn" class="icon-ctrl menu-btn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
         </div>
     </div>
 </header>
@@ -59,23 +58,19 @@
                     <a href="#install" class="btn btn-primary" data-i18n="hero.ctaPrimary">Add to Chrome — Free</a>
                     <a href="#demo" class="btn btn-secondary" data-i18n="hero.ctaDemo">Try Interactive Demo ↓</a>
                 </div>
-                <div class="works-on">
-                    <span class="works-on-label" data-i18n="hero.works">Works on</span>
-                    <a href="#sites" class="site-chip">YouTube</a>
-                    <a href="#sites" class="site-chip">SVT Play</a>
-                    <a href="#sites" class="site-chip">UR Play</a>
-                    <a href="#sites" class="site-chip">HDrezka</a>
-                </div>
                 <div class="trust-row">
                     <span data-i18n="hero.trust1">✓ No account required</span>
                     <span data-i18n="hero.trust2">✓ 100% local vocabulary</span>
                     <span data-i18n="hero.trust3">✓ Chrome Offline AI &amp; BYOK</span>
                 </div>
+                <div class="works-on"><span data-i18n="hero.sites">Works on</span>
+                    <a href="#sites" data-site="youtube">YouTube</a><a href="#sites" data-site="svt">SVT Play</a><a href="#sites" data-site="ur">UR Play</a><a href="#sites" data-site="rezka">HDrezka</a>
+                </div>
             </div>
 
             <div class="hero-stats-card">
                 <div class="stat-item">
-                    <div class="stat-val">24</div>
+                    <div class="stat-val">18+</div>
                     <div class="stat-lbl" data-i18n="stat.langs">Supported languages</div>
                 </div>
                 <div class="stat-item">
@@ -91,6 +86,19 @@
                     <div class="stat-lbl" data-i18n="stat.export">Anki export &amp; full backup</div>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- Sites guide -->
+    <section id="sites" class="sites-section">
+        <div class="container">
+            <div class="section-head">
+                <h2 data-i18n="sites.title">Works on the players you already use</h2>
+                <p data-i18n="sites.sub">Pick a site to see how to set it up, then preview PolySub in a styled player.</p>
+            </div>
+            <div class="sites-tabs" id="siteTabs" role="tablist"></div>
+            <div class="sites-panel" id="sitePanel" role="tabpanel" aria-live="polite"></div>
+            <p class="sites-note" data-i18n="sites.note"></p>
         </div>
     </section>
 
@@ -118,7 +126,7 @@
 
             <div class="demo-workspace">
                 <!-- Simulated YouTube Player -->
-                <div class="player-shell">
+                <div class="player-shell" id="playerShell">
                     <div class="player-screen" id="playerScreen">
                         <div class="video-backdrop">
                             <div class="video-topic-tag" id="demoVideoChannel">Svenska med Sara · 04:18</div>
@@ -223,78 +231,6 @@
                     <h3 data-i18n="feat.6.t">Anki CSV &amp; JSON Backup</h3>
                     <p data-i18n="feat.6.d">Export filtered vocabulary to CSV with video timestamps and context sentences, or back up your entire progress in JSON.</p>
                 </article>
-                <article class="feat-card">
-                    <div class="feat-icon">🌍</div>
-                    <h3 data-i18n="feat.7.t">Works beyond YouTube</h3>
-                    <p data-i18n="feat.7.d"></p>
-                </article>
-                <article class="feat-card">
-                    <div class="feat-icon">🎯</div>
-                    <h3 data-i18n="feat.8.t">Context-aware word translation</h3>
-                    <p data-i18n="feat.8.d"></p>
-                </article>
-                <article class="feat-card">
-                    <div class="feat-icon">🎨</div>
-                    <h3 data-i18n="feat.9.t">Your look, your hotkeys</h3>
-                    <p data-i18n="feat.9.d"></p>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- Supported sites -->
-    <section id="sites" class="sites-section">
-        <div class="container">
-            <div class="section-head">
-                <h2 data-i18n="sites.title">Works on the sites you actually watch</h2>
-                <p data-i18n="sites.sub"></p>
-            </div>
-            <div class="sites-grid">
-                <article class="site-card">
-                    <div class="site-logo yt">▶</div>
-                    <div class="site-body">
-                        <div class="site-top"><h3>YouTube</h3><span class="status-pill ok" data-i18n="sites.status.full">Full support</span></div>
-                        <p data-i18n="sites.yt.d"></p>
-                        <div class="site-feats" data-i18n="sites.feats"></div>
-                    </div>
-                </article>
-                <article class="site-card">
-                    <div class="site-logo svt">SVT</div>
-                    <div class="site-body">
-                        <div class="site-top"><h3>SVT Play</h3><span class="status-pill" data-i18n="sites.status.player">Via the player's subtitles</span></div>
-                        <p data-i18n="sites.svt.d"></p>
-                        <div class="site-feats" data-i18n="sites.feats"></div>
-                    </div>
-                </article>
-                <article class="site-card">
-                    <div class="site-logo ur">UR</div>
-                    <div class="site-body">
-                        <div class="site-top"><h3>UR Play</h3><span class="status-pill" data-i18n="sites.status.player">Via the player's subtitles</span></div>
-                        <p data-i18n="sites.ur.d"></p>
-                        <div class="site-feats" data-i18n="sites.feats"></div>
-                    </div>
-                </article>
-                <article class="site-card">
-                    <div class="site-logo rz">HD</div>
-                    <div class="site-body">
-                        <div class="site-top"><h3>HDrezka</h3><span class="status-pill" data-i18n="sites.status.player">Via the player's subtitles</span></div>
-                        <p data-i18n="sites.rz.d"></p>
-                        <div class="site-feats" data-i18n="sites.feats"></div>
-                    </div>
-                </article>
-            </div>
-            <div class="sites-more">
-                <div>
-                    <h3 data-i18n="sites.more.t">Your site is not here?</h3>
-                    <p data-i18n="sites.more.d"></p>
-                </div>
-            </div>
-            <p class="sites-note" data-i18n="sites.note"></p>
-
-            <div class="langs-block">
-                <h3 data-i18n="langs.title">24 languages</h3>
-                <p data-i18n="langs.sub"></p>
-                <div class="lang-chips" id="langChips"></div>
             </div>
         </div>
     </section>
@@ -325,22 +261,6 @@
         </div>
     </section>
 
-    <!-- FAQ -->
-    <section id="faq" class="faq-section">
-    <div class="container faq-wrap">
-    <div class="section-head"><h2 data-i18n="faq.title">Frequently asked questions</h2></div>
-    <div class="faq-list">
-    <details class="faq-item"><summary data-i18n="faq.1.q"></summary><p data-i18n="faq.1.a"></p></details>
-    <details class="faq-item"><summary data-i18n="faq.2.q"></summary><p data-i18n="faq.2.a"></p></details>
-    <details class="faq-item"><summary data-i18n="faq.3.q"></summary><p data-i18n="faq.3.a"></p></details>
-    <details class="faq-item"><summary data-i18n="faq.4.q"></summary><p data-i18n="faq.4.a"></p></details>
-    <details class="faq-item"><summary data-i18n="faq.5.q"></summary><p data-i18n="faq.5.a"></p></details>
-    <details class="faq-item"><summary data-i18n="faq.6.q"></summary><p data-i18n="faq.6.a"></p></details>
-    <details class="faq-item"><summary data-i18n="faq.7.q"></summary><p data-i18n="faq.7.a"></p></details>
-    </div>
-    </div>
-    </section>
-
     <!-- Privacy Policy -->
     <section id="privacy" class="privacy-section">
         <div class="container">
@@ -363,21 +283,6 @@
                         <h3 data-i18n="priv.3.t">Offline AI Option</h3>
                         <p data-i18n="priv.3.d">Supports Chrome's on-device Translator API so you can translate words completely offline without network requests.</p>
                     </div>
-                    <div class="priv-item">
-                        <h3 data-i18n="priv.4.t"></h3>
-                        <p data-i18n="priv.4.d"></p>
-                    </div>
-                    <div class="priv-item">
-                        <h3 data-i18n="priv.5.t"></h3>
-                        <p data-i18n="priv.5.d"></p>
-                    </div>
-                    <div class="priv-item">
-                        <h3 data-i18n="priv.6.t"></h3>
-                        <p data-i18n="priv.6.d"></p>
-                    </div>
-                </div>
-                <div class="privacy-cta">
-                    <a href="privacy.html" class="btn btn-secondary" data-i18n="priv.link">Read the full privacy policy</a>
                 </div>
             </div>
         </div>
@@ -401,13 +306,12 @@
         <div class="footer-links">
             <a href="#demo" data-i18n="nav.demo">Interactive Demo</a>
             <a href="#features" data-i18n="nav.features">Features</a>
-            <a href="#sites" data-i18n="nav.sites">Supported sites</a>
-            <a href="#faq" data-i18n="nav.faq">FAQ</a>
-            <a href="privacy.html" data-i18n="nav.privacy">Privacy</a>
+            <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
         </div>
     </div>
 </footer>
 
 <script src="landing.js"></script>
+<script src="sites.js"></script>
 </body>
 </html>

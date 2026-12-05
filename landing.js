@@ -7,7 +7,7 @@ const I18N = {
         "nav.workflow": "How It Works",
         "nav.privacy": "Privacy",
         "nav.install": "Add to Chrome",
-        "hero.badge": "Chrome Extension · Dual subtitles for YouTube, SVT Play, UR Play & HDrezka",
+        "hero.badge": "Chrome Extension · YouTube Dual Subtitles",
         "hero.title": "Learn languages naturally while watching YouTube",
         "hero.sub": "Dual subtitles with instant word & phrase translation, auto-pause on lookup, pronunciation, and spaced-repetition flashcards — stored locally in your browser.",
         "hero.ctaPrimary": "Add to Chrome — Free",
@@ -51,7 +51,7 @@ const I18N = {
         "flow.3.d": "Open the built-in Learning Dashboard to practice due flashcards with keyboard shortcuts and lock new vocabulary into long-term memory.",
         "priv.badge": "Privacy First",
         "priv.title": "Your data stays on your device",
-        "priv.lead": "PolySub has no backend servers, no user accounts, no ads and no analytics trackers.",
+        "priv.lead": "PolySub has no backend servers, no user accounts, and no analytics trackers.",
         "priv.1.t": "Local-Only Storage",
         "priv.1.d": "All saved words, watch history, study streaks, and settings are stored exclusively in your browser's local storage (chrome.storage.local).",
         "priv.2.t": "Protected API Keys",
@@ -61,51 +61,6 @@ const I18N = {
         "cta.title": "Ready to turn YouTube into your language lab?",
         "cta.sub": "Install PolySub in seconds — free, lightweight, and open for multi-language learners.",
         "cta.btn": "Open in Chrome Web Store",
-        "nav.sites": "Supported sites",
-        "nav.faq": "FAQ",
-        "hero.works": "Works on",
-        "sites.title": "Works on the sites you actually watch",
-        "sites.sub": "PolySub adds dual subtitles and click-to-translate to these players. Open a video with subtitles and the extension does the rest.",
-        "sites.status.full": "Full support",
-        "sites.status.player": "Via the player's subtitles",
-        "sites.feats": "Dual subtitles · Word lookup · Flashcards",
-        "sites.yt.d": "Any video with captions: original and translated lines, auto-pause, saved words with a jump back to the exact moment.",
-        "sites.svt.d": "Swedish TV with Swedish subtitles — ideal for learning the language from real programmes.",
-        "sites.ur.d": "Swedish educational programmes and series from UR, with subtitles you can click word by word.",
-        "sites.rz.d": "Films and series with several subtitle languages. Switch the subtitle language in the player and PolySub follows it.",
-        "sites.more.t": "Your site is not here?",
-        "sites.more.d": "PolySub works wherever a player exposes subtitle tracks. Tell us which site you would like next via Feedback in the extension settings.",
-        "sites.note": "Subtitle availability depends on the site and the video. SVT Play, UR Play, HDrezka and YouTube are third-party services not affiliated with PolySub; names belong to their owners.",
-        "langs.title": "24 languages to learn from and translate into",
-        "langs.sub": "Pick the video language and your own language in the popup — or let PolySub detect the video language automatically.",
-        "feat.7.t": "Works beyond YouTube",
-        "feat.7.d": "SVT Play, UR Play and HDrezka are supported too, including switching subtitle language right in the player.",
-        "feat.8.t": "Context-aware word translation",
-        "feat.8.d": "A word is translated inside its sentence and checked against the translated line, so a word like “brukar” becomes “usually”, not “farm”.",
-        "feat.9.t": "Your look, your hotkeys",
-        "feat.9.d": "Tune subtitle font, colours, background and position right on the video, and control everything with keyboard shortcuts.",
-        "faq.title": "Frequently asked questions",
-        "faq.1.q": "Is PolySub free?",
-        "faq.1.a": "Yes. There is no account, no subscription and no paid tier. If it helps you learn, you can optionally support the author.",
-        "faq.2.q": "Which sites and browsers are supported?",
-        "faq.2.a": "YouTube, SVT Play, UR Play and HDrezka, in Chrome and Chromium-based browsers that can install Chrome Web Store extensions. The video needs subtitles.",
-        "faq.3.q": "Where is my data stored?",
-        "faq.3.a": "Saved words, settings and history stay in your browser. Only the text you look up is sent to the translation service you use, by default Google Translate. Read the full privacy policy for details.",
-        "faq.4.q": "Can I switch the subtitle language in the player?",
-        "faq.4.a": "Yes. On supported sites PolySub follows the subtitle track you pick in the player menu; you can also set the video language in the PolySub popup.",
-        "faq.5.q": "Why can a word translation differ from the full line?",
-        "faq.5.a": "Machine translation is not perfect. PolySub translates a word in its sentence and checks it against the translated line, but rare or ambiguous words can still miss. Use Feedback in the settings to report examples.",
-        "faq.6.q": "Does it work offline?",
-        "faq.6.a": "With Chrome's on-device Translator, words can be translated without network requests. Otherwise an internet connection is needed for translation and dictionary lookups.",
-        "faq.7.q": "Can I export my vocabulary?",
-        "faq.7.a": "Yes: CSV for Anki (with video timestamps and context sentences) and a full JSON backup.",
-        "priv.4.t": "What leaves your device",
-        "priv.4.d": "Only the word or line you translate, with its sentence for context, goes to Google Translate, Wiktionary or the provider you chose.",
-        "priv.5.t": "No tracking, no ads",
-        "priv.5.d": "No analytics, no ads, no cookies on this website and no remote code in the extension.",
-        "priv.6.t": "You stay in control",
-        "priv.6.d": "Export, delete or switch off watch history and optional providers at any time. Uninstalling removes all local data.",
-        "priv.link": "Read the full privacy policy",
     },
     ru: {
         "nav.demo": "Интерактивное демо",
@@ -113,7 +68,7 @@ const I18N = {
         "nav.workflow": "Как это работает",
         "nav.privacy": "Конфиденциальность",
         "nav.install": "Установить в Chrome",
-        "hero.badge": "Расширение Chrome · Двойные субтитры для YouTube, SVT Play, UR Play и HDrezka",
+        "hero.badge": "Расширение Chrome · Двойные субтитры для YouTube",
         "hero.title": "Учите языки естественно во время просмотра YouTube",
         "hero.sub": "Двойные субтитры с мгновенным переводом слов и фраз, автопаузой при наведении, озвучкой и карточками интервального повторения — всё хранится локально в браузере.",
         "hero.ctaPrimary": "Установить в Chrome — Бесплатно",
@@ -157,7 +112,7 @@ const I18N = {
         "flow.3.d": "Открывайте встроенный дашборд обучения, тренируйте карточки с горячими клавишами и закрепляйте лексику.",
         "priv.badge": "Приватность прежде всего",
         "priv.title": "Ваши данные остаются на вашем устройстве",
-        "priv.lead": "У PolySub нет серверов, аккаунтов, рекламы и аналитики.",
+        "priv.lead": "У PolySub нет собственных серверов, аккаунтов и трекеров аналитики.",
         "priv.1.t": "Только локальное хранение",
         "priv.1.d": "Все сохранённые слова, история просмотров, статистика и настройки хранятся исключительно в chrome.storage.local.",
         "priv.2.t": "Защита API-ключей",
@@ -167,51 +122,6 @@ const I18N = {
         "cta.title": "Готовы превратить YouTube в языковую лабораторию?",
         "cta.sub": "Установите PolySub за пару секунд — бесплатно, легко и для любых языков.",
         "cta.btn": "Открыть в Chrome Web Store",
-        "nav.sites": "Поддерживаемые сайты",
-        "nav.faq": "Вопросы",
-        "hero.works": "Работает на",
-        "sites.title": "Работает на сайтах, которые вы действительно смотрите",
-        "sites.sub": "PolySub добавляет двойные субтитры и перевод по клику в эти плееры. Откройте видео с субтитрами — остальное расширение сделает само.",
-        "sites.status.full": "Полная поддержка",
-        "sites.status.player": "Через субтитры плеера",
-        "sites.feats": "Двойные субтитры · Перевод слов · Карточки",
-        "sites.yt.d": "Любое видео с субтитрами: оригинал и перевод, автопауза, сохранённые слова с возвратом к нужному моменту.",
-        "sites.svt.d": "Шведское ТВ со шведскими субтитрами — идеально, чтобы учить язык по настоящим передачам.",
-        "sites.ur.d": "Шведские образовательные программы и сериалы UR с субтитрами, на которые можно нажимать по словам.",
-        "sites.rz.d": "Фильмы и сериалы с несколькими языками субтитров. Меняете язык субтитров в плеере — PolySub следует за ним.",
-        "sites.more.t": "Нет вашего сайта?",
-        "sites.more.d": "PolySub работает везде, где плеер отдаёт дорожки субтитров. Напишите, какой сайт добавить следующим, через «Обратную связь» в настройках расширения.",
-        "sites.note": "Наличие субтитров зависит от сайта и видео. SVT Play, UR Play, HDrezka и YouTube — сторонние сервисы, не связанные с PolySub; названия принадлежат их владельцам.",
-        "langs.title": "24 языка для изучения и перевода",
-        "langs.sub": "Выберите язык видео и свой язык во всплывающем окне — или позвольте PolySub определить язык видео автоматически.",
-        "feat.7.t": "Работает не только на YouTube",
-        "feat.7.d": "Поддерживаются также SVT Play, UR Play и HDrezka, включая смену языка субтитров прямо в плеере.",
-        "feat.8.t": "Перевод слов с учётом контекста",
-        "feat.8.d": "Слово переводится внутри предложения и сверяется с переводом строки, поэтому «brukar» становится «обычно», а не «ферма».",
-        "feat.9.t": "Ваш стиль и горячие клавиши",
-        "feat.9.d": "Настраивайте шрифт, цвета, фон и положение субтитров прямо на видео и управляйте всем с клавиатуры.",
-        "faq.title": "Частые вопросы",
-        "faq.1.q": "PolySub бесплатный?",
-        "faq.1.a": "Да. Нет аккаунта, подписки и платных тарифов. Если расширение помогает учиться, автора можно поддержать по желанию.",
-        "faq.2.q": "Какие сайты и браузеры поддерживаются?",
-        "faq.2.a": "YouTube, SVT Play, UR Play и HDrezka — в Chrome и браузерах на Chromium, которые ставят расширения из Chrome Web Store. У видео должны быть субтитры.",
-        "faq.3.q": "Где хранятся мои данные?",
-        "faq.3.a": "Сохранённые слова, настройки и история остаются в вашем браузере. В сервис перевода (по умолчанию Google Translate) уходит только текст, который вы переводите. Подробности — в полной политике конфиденциальности.",
-        "faq.4.q": "Можно ли менять язык субтитров в плеере?",
-        "faq.4.a": "Да. На поддерживаемых сайтах PolySub следует за дорожкой субтитров, выбранной в меню плеера; язык видео можно также задать во всплывающем окне PolySub.",
-        "faq.5.q": "Почему перевод слова может отличаться от перевода строки?",
-        "faq.5.a": "Машинный перевод не идеален. PolySub переводит слово внутри предложения и сверяет с переводом строки, но редкие и неоднозначные слова всё равно могут ошибаться. Присылайте примеры через «Обратную связь» в настройках.",
-        "faq.6.q": "Работает ли офлайн?",
-        "faq.6.a": "С встроенным переводчиком Chrome слова переводятся без сетевых запросов. В остальных случаях для перевода и словаря нужен интернет.",
-        "faq.7.q": "Можно ли экспортировать словарь?",
-        "faq.7.a": "Да: CSV для Anki (с таймкодами видео и предложениями) и полная резервная копия в JSON.",
-        "priv.4.t": "Что покидает устройство",
-        "priv.4.d": "Только слово или строка, которые вы переводите, вместе с предложением для контекста уходят в Google Translate, Wiktionary или к выбранному вами провайдеру.",
-        "priv.5.t": "Без слежки и рекламы",
-        "priv.5.d": "Нет аналитики, рекламы, cookie на этом сайте и удалённого кода в расширении.",
-        "priv.6.t": "Всё под вашим контролем",
-        "priv.6.d": "Экспортируйте, удаляйте или отключайте историю просмотров и дополнительных провайдеров в любой момент. При удалении расширения все локальные данные стираются.",
-        "priv.link": "Читать полную политику конфиденциальности",
     },
     uk: {
         "nav.demo": "Інтерактивне демо",
@@ -219,7 +129,7 @@ const I18N = {
         "nav.workflow": "Як це працює",
         "nav.privacy": "Конфіденційність",
         "nav.install": "Встановити в Chrome",
-        "hero.badge": "Розширення Chrome · Подвійні субтитри для YouTube, SVT Play, UR Play і HDrezka",
+        "hero.badge": "Розширення Chrome · Подвійні субтитри для YouTube",
         "hero.title": "Вивчайте мови природно під час перегляду YouTube",
         "hero.sub": "Подвійні субтитри з миттєвим перекладом слів і фраз, автопаузою при наведенні, озвученням і картками інтервального повторення — усе зберігається локально у браузері.",
         "hero.ctaPrimary": "Встановити в Chrome — Безкоштовно",
@@ -263,7 +173,7 @@ const I18N = {
         "flow.3.d": "Відкривайте вбудований дашборд навчання, тренуйте картки з гарячими клавішами та закріплюйте лексику.",
         "priv.badge": "Приватність передусім",
         "priv.title": "Ваші дані залишаються на вашому пристрої",
-        "priv.lead": "У PolySub немає серверів, акаунтів, реклами й аналітики.",
+        "priv.lead": "У PolySub немає власних серверів, акаунтів і трекерів аналітики.",
         "priv.1.t": "Лише локальне зберігання",
         "priv.1.d": "Усі збережені слова, історія переглядів, статистика та налаштування зберігаються виключно в chrome.storage.local.",
         "priv.2.t": "Захист API-ключів",
@@ -273,51 +183,6 @@ const I18N = {
         "cta.title": "Готові перетворити YouTube на мовну лабораторію?",
         "cta.sub": "Встановіть PolySub за кілька секунд — безкоштовно, легко та для будь-яких мов.",
         "cta.btn": "Відкрити в Chrome Web Store",
-        "nav.sites": "Підтримувані сайти",
-        "nav.faq": "Питання",
-        "hero.works": "Працює на",
-        "sites.title": "Працює на сайтах, які ви справді дивитеся",
-        "sites.sub": "PolySub додає подвійні субтитри та переклад за кліком у ці плеєри. Відкрийте відео із субтитрами — решту розширення зробить саме.",
-        "sites.status.full": "Повна підтримка",
-        "sites.status.player": "Через субтитри плеєра",
-        "sites.feats": "Подвійні субтитри · Переклад слів · Картки",
-        "sites.yt.d": "Будь-яке відео із субтитрами: оригінал і переклад, автопауза, збережені слова з поверненням до потрібного моменту.",
-        "sites.svt.d": "Шведське ТБ зі шведськими субтитрами — ідеально, щоб вивчати мову за справжніми програмами.",
-        "sites.ur.d": "Шведські освітні програми та серіали UR із субтитрами, на які можна натискати по словах.",
-        "sites.rz.d": "Фільми та серіали з кількома мовами субтитрів. Змінюєте мову субтитрів у плеєрі — PolySub слідує за нею.",
-        "sites.more.t": "Немає вашого сайту?",
-        "sites.more.d": "PolySub працює скрізь, де плеєр віддає доріжки субтитрів. Напишіть, який сайт додати наступним, через «Зворотний зв’язок» у налаштуваннях розширення.",
-        "sites.note": "Наявність субтитрів залежить від сайту й відео. SVT Play, UR Play, HDrezka і YouTube — сторонні сервіси, не пов’язані з PolySub; назви належать їхнім власникам.",
-        "langs.title": "24 мови для вивчення та перекладу",
-        "langs.sub": "Оберіть мову відео та свою мову у випадному вікні — або дозвольте PolySub визначити мову відео автоматично.",
-        "feat.7.t": "Працює не лише на YouTube",
-        "feat.7.d": "Підтримуються також SVT Play, UR Play і HDrezka, зокрема зміна мови субтитрів просто в плеєрі.",
-        "feat.8.t": "Переклад слів з урахуванням контексту",
-        "feat.8.d": "Слово перекладається всередині речення й звіряється з перекладом рядка, тому «brukar» стає «зазвичай», а не «ферма».",
-        "feat.9.t": "Ваш стиль і гарячі клавіші",
-        "feat.9.d": "Налаштовуйте шрифт, кольори, тло та положення субтитрів просто на відео й керуйте всім з клавіатури.",
-        "faq.title": "Поширені запитання",
-        "faq.1.q": "PolySub безкоштовний?",
-        "faq.1.a": "Так. Немає акаунта, підписки й платних тарифів. Якщо розширення допомагає вчитися, автора можна підтримати за бажанням.",
-        "faq.2.q": "Які сайти й браузери підтримуються?",
-        "faq.2.a": "YouTube, SVT Play, UR Play і HDrezka — у Chrome та браузерах на Chromium, які встановлюють розширення з Chrome Web Store. Відео має мати субтитри.",
-        "faq.3.q": "Де зберігаються мої дані?",
-        "faq.3.a": "Збережені слова, налаштування й історія залишаються у вашому браузері. До сервісу перекладу (за замовчуванням Google Translate) надходить лише текст, який ви перекладаєте. Подробиці — у повній політиці конфіденційності.",
-        "faq.4.q": "Чи можна змінювати мову субтитрів у плеєрі?",
-        "faq.4.a": "Так. На підтримуваних сайтах PolySub слідує за доріжкою субтитрів, обраною в меню плеєра; мову відео можна також задати у випадному вікні PolySub.",
-        "faq.5.q": "Чому переклад слова може відрізнятися від перекладу рядка?",
-        "faq.5.a": "Машинний переклад недосконалий. PolySub перекладає слово всередині речення й звіряє з перекладом рядка, але рідкісні та неоднозначні слова все одно можуть помилятися. Надсилайте приклади через «Зворотний зв’язок» у налаштуваннях.",
-        "faq.6.q": "Чи працює офлайн?",
-        "faq.6.a": "З вбудованим перекладачем Chrome слова перекладаються без мережевих запитів. В інших випадках для перекладу та словника потрібен інтернет.",
-        "faq.7.q": "Чи можна експортувати словник?",
-        "faq.7.a": "Так: CSV для Anki (з таймкодами відео та реченнями) і повна резервна копія в JSON.",
-        "priv.4.t": "Що залишає пристрій",
-        "priv.4.d": "Лише слово або рядок, які ви перекладаєте, разом із реченням для контексту надходять до Google Translate, Wiktionary або обраного вами провайдера.",
-        "priv.5.t": "Без стеження та реклами",
-        "priv.5.d": "Немає аналітики, реклами, cookie на цьому сайті й віддаленого коду в розширенні.",
-        "priv.6.t": "Усе під вашим контролем",
-        "priv.6.d": "Експортуйте, видаляйте чи вимикайте історію переглядів і додаткових провайдерів будь-коли. Під час видалення розширення всі локальні дані стираються.",
-        "priv.link": "Читати повну політику конфіденційності",
     },
     sv: {
         "nav.demo": "Interaktiv demo",
@@ -325,7 +190,7 @@ const I18N = {
         "nav.workflow": "Hur det fungerar",
         "nav.privacy": "Integritet",
         "nav.install": "Lägg till i Chrome",
-        "hero.badge": "Chrome-tillägg · Dubbla undertexter för YouTube, SVT Play, UR Play och HDrezka",
+        "hero.badge": "Chrome-tillägg · Dubbla undertexter för YouTube",
         "hero.title": "Lär dig språk naturligt medan du tittar på YouTube",
         "hero.sub": "Dubbla undertexter med direkt översättning av ord och fraser, autopaus vid uppslag, uttal och flashcards med repetitionsintervall — lagrat lokalt i webbläsaren.",
         "hero.ctaPrimary": "Lägg till i Chrome — Gratis",
@@ -369,7 +234,7 @@ const I18N = {
         "flow.3.d": "Öppna den inbyggda översikten för att träna flashcards med kortkommandon och befästa ordförrådet.",
         "priv.badge": "Integritet först",
         "priv.title": "Din data stannar på din enhet",
-        "priv.lead": "PolySub har inga servrar, inga konton, ingen reklam och ingen analys.",
+        "priv.lead": "PolySub har inga egna servrar, inga användarkonton och ingen spårning.",
         "priv.1.t": "Endast lokal lagring",
         "priv.1.d": "Alla sparade ord, visningshistorik, studiesviter och inställningar lagras enbart i chrome.storage.local.",
         "priv.2.t": "Skyddade API-nycklar",
@@ -379,51 +244,6 @@ const I18N = {
         "cta.title": "Redo att göra YouTube till ditt språklabb?",
         "cta.sub": "Installera PolySub på några sekunder — gratis, snabbt och byggt för flera språk.",
         "cta.btn": "Öppna i Chrome Web Store",
-        "nav.sites": "Stödda sajter",
-        "nav.faq": "Vanliga frågor",
-        "hero.works": "Fungerar på",
-        "sites.title": "Fungerar på sajterna du faktiskt tittar på",
-        "sites.sub": "PolySub lägger till dubbla undertexter och översättning med ett klick i de här spelarna. Öppna en video med undertexter så sköter tillägget resten.",
-        "sites.status.full": "Fullt stöd",
-        "sites.status.player": "Via spelarens undertexter",
-        "sites.feats": "Dubbla undertexter · Ordsökning · Flashcards",
-        "sites.yt.d": "Alla videor med undertexter: original och översättning, autopaus, sparade ord med hopp tillbaka till rätt ögonblick.",
-        "sites.svt.d": "Svensk tv med svenska undertexter – perfekt för att lära sig språket från riktiga program.",
-        "sites.ur.d": "Svenska utbildningsprogram och serier från UR med undertexter du kan klicka på ord för ord.",
-        "sites.rz.d": "Filmer och serier med flera undertextspråk. Byt undertextspråk i spelaren så följer PolySub med.",
-        "sites.more.t": "Saknas din sajt?",
-        "sites.more.d": "PolySub fungerar överallt där spelaren exponerar undertextspår. Berätta vilken sajt du vill ha härnäst via Feedback i tilläggets inställningar.",
-        "sites.note": "Tillgången på undertexter beror på sajt och video. SVT Play, UR Play, HDrezka och YouTube är tredjepartstjänster utan koppling till PolySub; namnen tillhör sina ägare.",
-        "langs.title": "24 språk att lära sig och översätta till",
-        "langs.sub": "Välj videons språk och ditt eget språk i popupen – eller låt PolySub känna av videons språk automatiskt.",
-        "feat.7.t": "Fungerar bortom YouTube",
-        "feat.7.d": "SVT Play, UR Play och HDrezka stöds också, inklusive byte av undertextspråk direkt i spelaren.",
-        "feat.8.t": "Ordöversättning med sammanhang",
-        "feat.8.d": "Ett ord översätts i sin mening och stäms av mot den översatta raden, så ett ord som ”brukar” blir ”vanligtvis”, inte ”gård”.",
-        "feat.9.t": "Din stil, dina kortkommandon",
-        "feat.9.d": "Justera undertextens typsnitt, färger, bakgrund och position direkt på videon och styr allt med tangentbordet.",
-        "faq.title": "Vanliga frågor",
-        "faq.1.q": "Är PolySub gratis?",
-        "faq.1.a": "Ja. Inget konto, ingen prenumeration och ingen betalnivå. Om det hjälper dig att lära dig kan du frivilligt stödja skaparen.",
-        "faq.2.q": "Vilka sajter och webbläsare stöds?",
-        "faq.2.a": "YouTube, SVT Play, UR Play och HDrezka, i Chrome och Chromium-baserade webbläsare som kan installera tillägg från Chrome Web Store. Videon måste ha undertexter.",
-        "faq.3.q": "Var lagras mina data?",
-        "faq.3.a": "Sparade ord, inställningar och historik stannar i din webbläsare. Bara texten du slår upp skickas till översättningstjänsten du använder, som standard Google Translate. Läs hela integritetspolicyn för detaljer.",
-        "faq.4.q": "Kan jag byta undertextspråk i spelaren?",
-        "faq.4.a": "Ja. På stödda sajter följer PolySub det undertextspår du väljer i spelarens meny; du kan också ange videons språk i PolySubs popup.",
-        "faq.5.q": "Varför kan en ordöversättning skilja sig från hela raden?",
-        "faq.5.a": "Maskinöversättning är inte perfekt. PolySub översätter ordet i sin mening och stämmer av mot den översatta raden, men sällsynta eller tvetydiga ord kan ändå bli fel. Rapportera exempel via Feedback i inställningarna.",
-        "faq.6.q": "Fungerar det offline?",
-        "faq.6.a": "Med Chromes inbyggda översättare kan ord översättas utan nätverksanrop. Annars krävs internet för översättning och ordboksuppslag.",
-        "faq.7.q": "Kan jag exportera mitt ordförråd?",
-        "faq.7.a": "Ja: CSV för Anki (med videotidpunkter och kontextmeningar) och en fullständig JSON-säkerhetskopia.",
-        "priv.4.t": "Vad som lämnar enheten",
-        "priv.4.d": "Bara ordet eller raden du översätter, med sin mening som sammanhang, går till Google Translate, Wiktionary eller leverantören du valt.",
-        "priv.5.t": "Ingen spårning, ingen reklam",
-        "priv.5.d": "Ingen analys, ingen reklam, inga cookies på den här webbplatsen och ingen fjärrkod i tillägget.",
-        "priv.6.t": "Du har kontrollen",
-        "priv.6.d": "Exportera, radera eller stäng av visningshistorik och valfria leverantörer när som helst. Vid avinstallation tas alla lokala data bort.",
-        "priv.link": "Läs hela integritetspolicyn",
     },
 };
 
@@ -575,8 +395,6 @@ const DEMO_CLIPS = [
         ],
     },
 ];
-
-const LEARN_LANGS = ["English", "Svenska", "Українська", "Русский", "Deutsch", "Français", "Español", "Italiano", "Português", "Polski", "Nederlands", "Suomi", "Dansk", "Norsk", "Čeština", "Türkçe", "日本語", "한국어", "中文", "العربية", "Ελληνικά", "Magyar", "Română", "עברית"];
 
 const $ = (id) => document.getElementById(id);
 
@@ -807,69 +625,3 @@ if (["en", "ru", "uk", "sv"].includes(navLang)) {
 }
 renderPresets();
 applyI18n();
-
-// ---- Дополнения: запоминание языка/темы, меню, чипы языков, подсветка раздела, появление блоков ----
-(function enhance() {
-    const store = {
-        get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-        set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* localStorage может быть недоступен */ } },
-    };
-
-    // Сохранённые язык и тема (общие с privacy.html)
-    const savedLang = store.get("polysub.lang");
-    if (savedLang && I18N[savedLang]) {
-        uiLang = savedLang;
-        $("langSelect").value = savedLang;
-        applyI18n();
-    }
-    const savedTheme = store.get("polysub.theme");
-    if (savedTheme === "light" || savedTheme === "dark") {
-        document.documentElement.dataset.theme = savedTheme;
-        $("themeBtn").textContent = savedTheme === "light" ? "🌙" : "☀️";
-    }
-    $("langSelect").addEventListener("change", (e) => store.set("polysub.lang", e.target.value));
-    $("themeBtn").addEventListener("click", () => store.set("polysub.theme", document.documentElement.dataset.theme));
-
-    // Чипы языков
-    const chips = $("langChips");
-    LEARN_LANGS.forEach((name) => {
-        const c = document.createElement("span");
-        c.className = "lang-chip";
-        c.textContent = name;
-        chips.appendChild(c);
-    });
-
-    // Мобильное меню
-    const nav = document.querySelector(".main-nav");
-    const menuBtn = $("menuBtn");
-    menuBtn.addEventListener("click", () => {
-        const open = nav.classList.toggle("open");
-        menuBtn.setAttribute("aria-expanded", String(open));
-    });
-    nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
-        nav.classList.remove("open");
-        menuBtn.setAttribute("aria-expanded", "false");
-    }));
-
-    // Подсветка текущего раздела в верхнем меню
-    const links = Array.from(nav.querySelectorAll("a"));
-    const secs = links.map((a) => ({ a, el: document.getElementById((a.getAttribute("href") || "").slice(1)) })).filter((x) => x.el);
-    let tick = false;
-    const spy = () => {
-        tick = false;
-        let cur = null;
-        secs.forEach((x) => { if (x.el.getBoundingClientRect().top <= 120) cur = x; });
-        secs.forEach((x) => x.a.classList.toggle("on", x === cur));
-    };
-    window.addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(spy); } }, { passive: true });
-    spy();
-
-    // Плавное появление блоков
-    const targets = document.querySelectorAll(".feat-card, .step-card, .site-card, .priv-item, .faq-item, .sites-more, .langs-block");
-    if ("IntersectionObserver" in window) {
-        const io = new IntersectionObserver((entries) => {
-            entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
-        }, { threshold: 0.12 });
-        targets.forEach((n) => { n.classList.add("reveal"); io.observe(n); });
-    }
-})();
