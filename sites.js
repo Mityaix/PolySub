@@ -3,6 +3,7 @@
 const L = (en, ru) => ({ en, ru });
 const SITE_TEXT = {
   "nav.demo": L("Demo & sites", "Демо и сайты"),
+  "priv.full": L("Read the full privacy policy", "Читать полную политику конфиденциальности"),
   "hero.sites": L("Works on", "Работает на"),
   "sites.title": L("Works on the players you already use", "Работает в плеерах, которыми вы уже пользуетесь"),
   "sites.sub": L("Pick a site to see how to set it up, then preview PolySub in a styled player.", "Выберите сайт — покажем, как включить PolySub, и откроем демо в стилизованном плеере."),

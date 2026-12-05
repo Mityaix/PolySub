@@ -69,3 +69,5 @@ body{letter-spacing:-.003em}
   .section-head{text-align:left}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.priv-full{margin-bottom:20px}
