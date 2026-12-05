@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — PolySub</title>
+    <meta name="description" content="PolySub privacy policy: local-first storage, no accounts, no analytics, no ads. What is stored, what is sent to translation services and how to delete it." />
+    <link rel="icon" type="image/png" href="../icons/icon48.png" />
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="index.html" class="brand">
+            <span class="brand-badge">PS</span>
+            <span class="brand-name">PolySub</span>
+        </a>
+        <div class="header-controls">
+            <select id="langSelect" class="ctrl-select" aria-label="Interface language">
+                <option value="en">English</option>
+                <option value="ru">Русский</option>
+                <option value="uk">Українська</option>
+                <option value="sv">Svenska</option>
+            </select>
+            <button id="themeBtn" class="icon-ctrl" type="button" title="Toggle theme" aria-label="Toggle theme">☀️</button>
+        </div>
+    </div>
+</header>
+
+<main class="pp-main">
+    <div class="container">
+        <a href="index.html" class="pp-back" data-i18n="pp.back">← Back to PolySub</a>
+        <div class="pp-layout">
+            <aside class="pp-side">
+                <div class="pp-toc-title" data-i18n="pp.toc">Contents</div>
+                <nav id="ppToc" class="pp-toc"></nav>
+            </aside>
+            <article class="pp-article">
+                <h1 data-i18n="pp.title">Privacy Policy</h1>
+                <p class="pp-updated" data-i18n="pp.updated">Last updated: 5 December 2026</p>
+                <p class="pp-lead" data-i18n="pp.lead"></p>
+                <div id="ppBody"></div>
+            </article>
+        </div>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <span>PolySub · Dual Subtitles &amp; Vocabulary Builder</span>
+        <div class="footer-links">
+            <a href="index.html">PolySub</a>
+        </div>
+    </div>
+</footer>
+
+<script src="privacy.js"></script>
+</body>
+</html>
