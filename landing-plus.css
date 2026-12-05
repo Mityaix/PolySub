@@ -71,3 +71,41 @@ body{letter-spacing:-.003em}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .priv-full{margin-bottom:20px}
+
+/* ---------- Политика конфиденциальности ---------- */
+.pp-main{padding:28px 0 72px}
+.pp-back{display:inline-block;margin-bottom:22px;font-size:14px;font-weight:600;color:var(--text-2);text-decoration:none}
+.pp-back:hover{color:var(--accent)}
+.pp-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:56px;align-items:start}
+.pp-side{position:sticky;top:88px;max-height:calc(100vh - 110px);overflow-y:auto}
+.pp-toc-title{font-size:13px;font-weight:700;color:var(--text-muted);margin-bottom:10px;padding-left:14px}
+.pp-toc{display:flex;flex-direction:column;border-left:1px solid var(--border-strong)}
+.pp-toc a{display:block;padding:7px 14px;margin-left:-1px;border-left:2px solid transparent;font-size:13.5px;line-height:1.35;color:var(--text-2);text-decoration:none;transition:color .15s,border-color .15s}
+.pp-toc a:hover{color:var(--text)}
+.pp-toc a.on{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+.pp-article{max-width:760px}
+.pp-article h1{font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-.035em;font-weight:800;margin-bottom:10px}
+.pp-updated{font-size:13.5px;color:var(--text-muted);margin-bottom:18px}
+.pp-lead{font-size:17px;line-height:1.65;color:var(--text-2);margin-bottom:32px;padding-left:16px;border-left:3px solid var(--accent)}
+.pp-sec{padding:28px 0;border-top:1px solid var(--border);scroll-margin-top:88px}
+.pp-sec h2{font-size:22px;letter-spacing:-.02em;margin-bottom:12px}
+.pp-sec p{font-size:15.5px;line-height:1.7;color:var(--text-2);margin-bottom:12px;max-width:68ch}
+.pp-sec a{color:var(--accent);text-underline-offset:3px}
+.pp-sec strong{color:var(--text)}
+.pp-list{list-style:none;display:grid;gap:10px;margin:14px 0}
+.pp-list li{position:relative;padding-left:22px;font-size:15.5px;line-height:1.65;color:var(--text-2);max-width:68ch}
+.pp-list li::before{content:"";position:absolute;left:4px;top:.7em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.pp-nd{gap:8px}
+.pp-nd li{padding:12px 16px 12px 16px;background:var(--elevated);border:1px solid var(--border);border-radius:10px;max-width:none}
+.pp-nd li::before{display:none}
+/* Первый раздел «Коротко» — выделенная сводка */
+.pp-sec:first-child{margin-bottom:12px;padding:24px 26px;border:1px solid var(--border-strong);border-top:3px solid var(--accent);border-radius:6px 16px 16px 16px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 8%,var(--elevated)),var(--elevated))}
+.pp-contact{margin-top:14px;padding:14px 16px;background:var(--surface);border-radius:10px}
+@media (max-width:900px){
+  .pp-layout{grid-template-columns:1fr;gap:24px}
+  .pp-side{position:static;max-height:none}
+  .pp-toc{flex-direction:row;overflow-x:auto;border-left:0;border-bottom:1px solid var(--border-strong);gap:4px;padding-bottom:6px}
+  .pp-toc a{white-space:nowrap;border-left:0;border-bottom:2px solid transparent;margin:0;padding:6px 10px}
+  .pp-toc a.on{border-bottom-color:var(--accent)}
+  .pp-toc-title{display:none}
+}

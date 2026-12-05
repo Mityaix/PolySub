@@ -3,7 +3,7 @@
 
 // Заполните перед публикацией: контакт для запросов по приватности (оставьте пустым — покажется общий текст)
 const CONTACT_EMAIL = "";
-const GITHUB_ISSUES_URL = "";
+const GITHUB_ISSUES_URL = "https://github.com/Mityaix/PolySub/issues";
 
 const I18N = {
     en: {
