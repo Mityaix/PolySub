@@ -26,6 +26,14 @@ const I18N = {
         "demo.speak": "Pronounce",
         "demo.save": "Save word",
         "demo.saved": "Saved ✓",
+        "demo.hover": "Open card on hover",
+        "demo.play": "Play / Pause",
+        "demo.prev": "Previous line",
+        "demo.next": "Next line",
+        "demo.close": "Close",
+        "demo.seek": "Seek",
+        "credit.made": "Made by",
+        "demo.base": "Base form",
         "demo.savedTitle": "Saved in this session",
         "demo.savedHint": "Words you click & save in the player appear here immediately, ready for flashcards.",
         "feat.title": "Everything you need for active video immersion",
@@ -87,6 +95,14 @@ const I18N = {
         "demo.speak": "Озвучить",
         "demo.save": "В словарь",
         "demo.saved": "Сохранено ✓",
+        "demo.hover": "Открывать карточку при наведении",
+        "demo.play": "Пуск / Пауза",
+        "demo.prev": "Предыдущая строка",
+        "demo.next": "Следующая строка",
+        "demo.close": "Закрыть",
+        "demo.seek": "Перемотка",
+        "credit.made": "Сделал",
+        "demo.base": "Начальная форма",
         "demo.savedTitle": "Сохранено за сессию",
         "demo.savedHint": "Слова, которые вы сохраняете в плеере, сразу появляются здесь и готовы к повторению.",
         "feat.title": "Всё нужное для активного погружения в язык",
@@ -148,6 +164,14 @@ const I18N = {
         "demo.speak": "Озвучити",
         "demo.save": "У словник",
         "demo.saved": "Збережено ✓",
+        "demo.hover": "Відкривати картку при наведенні",
+        "demo.play": "Пуск / Пауза",
+        "demo.prev": "Попередній рядок",
+        "demo.next": "Наступний рядок",
+        "demo.close": "Закрити",
+        "demo.seek": "Перемотування",
+        "credit.made": "Створив",
+        "demo.base": "Початкова форма",
         "demo.savedTitle": "Збережено за сесію",
         "demo.savedHint": "Слова, які ви зберігаєте в плеєрі, одразу з'являються тут і готові до повторення.",
         "feat.title": "Усе необхідне для активного занурення в мову",
@@ -209,6 +233,14 @@ const I18N = {
         "demo.speak": "Uttala",
         "demo.save": "Spara ord",
         "demo.saved": "Sparat ✓",
+        "demo.hover": "Öppna kort vid hovring",
+        "demo.play": "Spela / Pausa",
+        "demo.prev": "Föregående rad",
+        "demo.next": "Nästa rad",
+        "demo.close": "Stäng",
+        "demo.seek": "Spola",
+        "credit.made": "Skapad av",
+        "demo.base": "Grundform",
         "demo.savedTitle": "Sparat under sessionen",
         "demo.savedHint": "Ord du sparar i spelaren visas direkt här och är redo för flashcards.",
         "feat.title": "Allt du behöver för aktiv språkinlärning med video",
@@ -247,161 +279,264 @@ const I18N = {
     },
 };
 
+// Слово: W(слово, начальная форма, часть речи, [en, ru, uk, sv], англ. определение)
+const W = (w, lemma, pos, tr, gloss) => ({ w, lemma, pos, tr: { en: tr[0], ru: tr[1], uk: tr[2], sv: tr[3] }, gloss: gloss || "" });
+// Строка субтитров: начало (сек), перевод [en, ru, uk, sv], слова
+const LINE = (start, trans, words) => ({ start, trans: { en: trans[0], ru: trans[1], uk: trans[2], sv: trans[3] }, words });
+
 const DEMO_CLIPS = [
     {
-        id: "sv",
-        label: "🇸🇪 Svenska",
-        lang: "sv-SE",
-        code: "sv",
-        channel: "Svenska i Vardagen · 04:18",
-        title: "Att fika i Uppsala — vardagliga uttryck",
+        id: "sv", label: "🇸🇪 Svenska", lang: "sv-SE", code: "sv", dur: 340,
+        channel: "Svenska i Vardagen · 04:18", title: "Att fika i Uppsala — vardagliga uttryck",
         lines: [
-            {
-                time: "01:12 / 05:40",
-                pct: 28,
-                trans: {
-                    en: "Shall we grab a coffee and a cinnamon bun before the lecture starts?",
-                    ru: "Может, выпьем кофе с булочкой с корицей до начала лекции?",
-                    uk: "Може, вип'ємо кави з булочкою з корицею до початку лекції?",
-                    sv: "Ska vi ta en fika och en kanelbulle innan föreläsningen börjar?",
-                },
-                words: [
-                    { w: "Ska", lemma: "skola", pos: "verb", tr: { en: "shall / will", ru: "собираться / буду", uk: "збиратися / буду", sv: "hjälpverb (framtid)" } },
-                    { w: "vi", lemma: "vi", pos: "pron", tr: { en: "we", ru: "мы", uk: "ми", sv: "pronomen" } },
-                    { w: "ta", lemma: "ta", pos: "verb", tr: { en: "take / have", ru: "взять / выпить", uk: "взяти / випити", sv: "gripa, dricka" } },
-                    { w: "en", lemma: "en", pos: "art", tr: { en: "a / an", ru: "один (неизм. артикль)", uk: "один (артикль)", sv: "obestämd artikel" } },
-                    { w: "fika", lemma: "fika", pos: "noun", tr: { en: "coffee & pastry break", ru: "перерыв на кофе со сладким", uk: "перерва на каву зі смаколиком", sv: "kaffepaus med tilltugg" } },
-                    { w: "och", lemma: "och", pos: "conj", tr: { en: "and", ru: "и", uk: "і / та", sv: "konjunktion" } },
-                    { w: "en", lemma: "en", pos: "art", tr: { en: "a / an", ru: "одна", uk: "одна", sv: "obestämd artikel" } },
-                    { w: "kanelbulle", lemma: "kanelbulle", pos: "noun", tr: { en: "cinnamon bun", ru: "булочка с корицей", uk: "булочка з корицею", sv: "vetebulle med kanel" } },
-                    { w: "innan", lemma: "innan", pos: "conj", tr: { en: "before", ru: "до того как / перед", uk: "перш ніж / до", sv: "före i tid" } },
-                    { w: "föreläsningen", lemma: "föreläsning", pos: "noun", tr: { en: "the lecture", ru: "лекция", uk: "лекція", sv: "undervisning på högskola" } },
-                    { w: "börjar?", lemma: "börja", pos: "verb", tr: { en: "starts / begins", ru: "начинается", uk: "починається", sv: "startar" } },
-                ],
-            },
-            {
-                time: "01:26 / 05:40",
-                pct: 36,
-                trans: {
-                    en: "It actually helps a lot to listen to real conversations every single day.",
-                    ru: "На самом деле очень помогает слушать живые разговоры каждый день.",
-                    uk: "Насправді дуже допомагає слухати живі розмови щодня.",
-                    sv: "Det hjälper faktiskt mycket att lyssna på riktiga samtal varje dag.",
-                },
-                words: [
-                    { w: "Det", lemma: "det", pos: "pron", tr: { en: "it", ru: "это", uk: "це", sv: "pronomen" } },
-                    { w: "hjälper", lemma: "hjälpa", pos: "verb", tr: { en: "helps", ru: "помогает", uk: "допомагає", sv: "underlättar" } },
-                    { w: "faktiskt", lemma: "faktisk", pos: "adv", tr: { en: "actually / in fact", ru: "на самом деле / фактически", uk: "насправді / фактично", sv: "verkligen" } },
-                    { w: "mycket", lemma: "mycket", pos: "adv", tr: { en: "a lot / much", ru: "много / сильно", uk: "багато / сильно", sv: "i hög grad" } },
-                    { w: "att", lemma: "att", pos: "part", tr: { en: "to (infinitive)", ru: "частица инфинитива", uk: "частка інфінітива", sv: "infinitivmärke" } },
-                    { w: "lyssna", lemma: "lyssna", pos: "verb", tr: { en: "listen", ru: "слушать", uk: "слухати", sv: "höra uppmärksamt" } },
-                    { w: "på", lemma: "på", pos: "prep", tr: { en: "to / on", ru: "на / к", uk: "на / до", sv: "preposition" } },
-                    { w: "riktiga", lemma: "riktig", pos: "adj", tr: { en: "real / genuine", ru: "настоящие / живые", uk: "справжні / живі", sv: "äkta" } },
-                    { w: "samtal", lemma: "samtal", pos: "noun", tr: { en: "conversations", ru: "разговоры / беседы", uk: "розмови / бесіди", sv: "konversationer" } },
-                    { w: "varje", lemma: "varje", pos: "pron", tr: { en: "every / each", ru: "каждый", uk: "кожний", sv: "varenda" } },
-                    { w: "dag.", lemma: "dag", pos: "noun", tr: { en: "day", ru: "день", uk: "день", sv: "dygn" } },
-                ],
-            },
+            LINE(72, [
+                "Shall we grab a coffee and a cinnamon bun before the lecture starts?",
+                "Может, выпьем кофе с булочкой с корицей до начала лекции?",
+                "Може, вип'ємо кави з булочкою з корицею до початку лекції?",
+                "Ska vi ta en fika och en kanelbulle innan föreläsningen börjar?",
+            ], [
+                W("Ska", "skola", "verb", ["shall / will", "собираться / буду", "збиратися / буду", "hjälpverb (framtid)"], "to be going to; shall"),
+                W("vi", "vi", "pron", ["we", "мы", "ми", "pronomen"], "we"),
+                W("ta", "ta", "verb", ["take / have", "взять / выпить", "взяти / випити", "gripa, dricka"], "to take; to have (food or drink)"),
+                W("en", "en", "art", ["a / an", "один (неизм. артикль)", "один (артикль)", "obestämd artikel"], "a, an (common gender)"),
+                W("fika", "fika", "noun", ["coffee & pastry break", "перерыв на кофе со сладким", "перерва на каву зі смаколиком", "kaffepaus med tilltugg"], "a social break with coffee and something sweet"),
+                W("och", "och", "conj", ["and", "и", "і / та", "konjunktion"], "and"),
+                W("en", "en", "art", ["a / an", "одна", "одна", "obestämd artikel"], "a, an (common gender)"),
+                W("kanelbulle", "kanelbulle", "noun", ["cinnamon bun", "булочка с корицей", "булочка з корицею", "vetebulle med kanel"], "a sweet roll flavoured with cinnamon"),
+                W("innan", "innan", "conj", ["before", "до того как / перед", "перш ніж / до", "före i tid"], "before"),
+                W("föreläsningen", "föreläsning", "noun", ["the lecture", "лекция", "лекція", "undervisning på högskola"], "a talk given to a class of students"),
+                W("börjar?", "börja", "verb", ["starts / begins", "начинается", "починається", "startar"], "to begin, to start"),
+            ]),
+            LINE(80, [
+                "It actually helps a lot to listen to real conversations every single day.",
+                "На самом деле очень помогает слушать живые разговоры каждый день.",
+                "Насправді дуже допомагає слухати живі розмови щодня.",
+                "Det hjälper faktiskt mycket att lyssna på riktiga samtal varje dag.",
+            ], [
+                W("Det", "det", "pron", ["it", "это", "це", "pronomen"], "it, that"),
+                W("hjälper", "hjälpa", "verb", ["helps", "помогает", "допомагає", "underlättar"], "to help, to assist"),
+                W("faktiskt", "faktisk", "adv", ["actually / in fact", "на самом деле / фактически", "насправді / фактично", "verkligen"], "in fact, actually"),
+                W("mycket", "mycket", "adv", ["a lot / much", "много / сильно", "багато / сильно", "i hög grad"], "much, a lot"),
+                W("att", "att", "part", ["to (infinitive)", "частица инфинитива", "частка інфінітива", "infinitivmärke"], "to (marks the infinitive)"),
+                W("lyssna", "lyssna", "verb", ["listen", "слушать", "слухати", "höra uppmärksamt"], "to listen"),
+                W("på", "på", "prep", ["to / on", "на / к", "на / до", "preposition"], "on, at; to (after 'lyssna')"),
+                W("riktiga", "riktig", "adj", ["real / genuine", "настоящие / живые", "справжні / живі", "äkta"], "real, genuine"),
+                W("samtal", "samtal", "noun", ["conversations", "разговоры / беседы", "розмови / бесіди", "konversationer"], "a conversation"),
+                W("varje", "varje", "pron", ["every / each", "каждый", "кожний", "varenda"], "each, every"),
+                W("dag.", "dag", "noun", ["day", "день", "день", "dygn"], "day"),
+            ]),
+            LINE(88, [
+                "In Sweden, fika is an important part of everyday life.",
+                "В Швеции фика — важная часть повседневной жизни.",
+                "У Швеції фіка — важлива частина повсякденного життя.",
+                "I Sverige är fika en viktig del av vardagen.",
+            ], [
+                W("I", "i", "prep", ["in", "в", "в / у", "på plats"], "in, inside (a place or time)"),
+                W("Sverige", "Sverige", "noun", ["Sweden", "Швеция", "Швеція", "land i Norden"], "a country in northern Europe"),
+                W("är", "vara", "verb", ["is / are", "есть / является", "є / це", "presens av «vara»"], "present tense of 'vara': to be"),
+                W("fika", "fika", "noun", ["coffee & pastry break", "перерыв на кофе со сладким", "перерва на каву зі смаколиком", "kaffepaus med tilltugg"], "a social break with coffee and something sweet"),
+                W("en", "en", "art", ["a / an", "один (артикль)", "один (артикль)", "obestämd artikel"], "a, an (common gender)"),
+                W("viktig", "viktig", "adj", ["important", "важная", "важлива", "betydelsefull"], "important, significant"),
+                W("del", "del", "noun", ["part", "часть", "частина", "andel"], "a part, a portion"),
+                W("av", "av", "prep", ["of", "из / от", "з / від", "ursprung, ägare"], "of, by, off"),
+                W("vardagen.", "vardag", "noun", ["everyday life", "повседневная жизнь", "повсякденне життя", "vanlig dag"], "an ordinary weekday; everyday life"),
+            ]),
+            LINE(96, [
+                "Do you want coffee or tea with the cake?",
+                "Хочешь кофе или чай к пирожному?",
+                "Хочеш каву чи чай до тістечка?",
+                "Vill du ha kaffe eller te till kakan?",
+            ], [
+                W("Vill", "vilja", "verb", ["want", "хочешь", "хочеш", "önska"], "to want, to wish"),
+                W("du", "du", "pron", ["you", "ты", "ти", "andra person"], "you (singular)"),
+                W("ha", "ha", "verb", ["have", "иметь / взять", "мати / взяти", "äga"], "to have"),
+                W("kaffe", "kaffe", "noun", ["coffee", "кофе", "кава", "varm dryck"], "a hot drink made from roasted beans"),
+                W("eller", "eller", "conj", ["or", "или", "або", "alternativ"], "or"),
+                W("te", "te", "noun", ["tea", "чай", "чай", "varm dryck"], "a hot drink made by steeping leaves"),
+                W("till", "till", "prep", ["with / to", "к / до", "до / з", "mot, för"], "to, toward; here: with"),
+                W("kakan?", "kaka", "noun", ["the cake / biscuit", "пирожное / печенье", "тістечко / печиво", "bakverk"], "a baked sweet treat"),
+            ]),
         ],
     },
     {
-        id: "en",
-        label: "🇬🇧 English",
-        lang: "en-US",
-        code: "en",
-        channel: "Tech & Craft · 08:42",
-        title: "Why building small tools makes you a better developer",
+        id: "en", label: "🇬🇧 English", lang: "en-US", code: "en", dur: 664,
+        channel: "Tech & Craft · 08:42", title: "Why building small tools makes you a better developer",
         lines: [
-            {
-                time: "02:15 / 11:04",
-                pct: 42,
-                trans: {
-                    en: "Consistent practice beats passive tutorials whenever you build real projects.",
-                    ru: "Регулярная практика побеждает пассивные туториалы, когда вы делаете реальные проекты.",
-                    uk: "Регулярна практика перемагає пасивні туторіали, коли ви створюєте реальні проєкти.",
-                    sv: "Regelbunden övning slår passiva guider när du bygger riktiga projekt.",
-                },
-                words: [
-                    { w: "Consistent", lemma: "consistent", pos: "adj", tr: { en: "steady / regular", ru: "последовательная / регулярная", uk: "послідовна / регулярна", sv: "konsekvent" } },
-                    { w: "practice", lemma: "practice", pos: "noun", tr: { en: "repeated exercise", ru: "практика", uk: "практика", sv: "övning" } },
-                    { w: "beats", lemma: "beat", pos: "verb", tr: { en: "outperforms / defeats", ru: "побеждает / превосходит", uk: "перемагає / перевершує", sv: "slår" } },
-                    { w: "passive", lemma: "passive", pos: "adj", tr: { en: "without active effort", ru: "пассивные", uk: "пасивні", sv: "passiva" } },
-                    { w: "tutorials", lemma: "tutorial", pos: "noun", tr: { en: "step-by-step guides", ru: "обучающие ролики", uk: "навчальні відео", sv: "instruktionsvideor" } },
-                    { w: "whenever", lemma: "whenever", pos: "conj", tr: { en: "every time that", ru: "всякий раз когда", uk: "щоразу коли", sv: "när helst" } },
-                    { w: "you", lemma: "you", pos: "pron", tr: { en: "pronoun", ru: "вы / ты", uk: "ви / ти", sv: "du" } },
-                    { w: "build", lemma: "build", pos: "verb", tr: { en: "create / construct", ru: "создаёте / строите", uk: "створюєте / будуєте", sv: "bygger" } },
-                    { w: "real", lemma: "real", pos: "adj", tr: { en: "actual / genuine", ru: "реальные", uk: "реальні", sv: "riktiga" } },
-                    { w: "projects.", lemma: "project", pos: "noun", tr: { en: "undertakings / apps", ru: "проекты", uk: "проєкти", sv: "projekt" } },
-                ],
-            },
+            LINE(135, [
+                "Consistent practice beats passive tutorials whenever you build real projects.",
+                "Регулярная практика побеждает пассивные туториалы, когда вы делаете реальные проекты.",
+                "Регулярна практика перемагає пасивні туторіали, коли ви створюєте реальні проєкти.",
+                "Regelbunden övning slår passiva guider när du bygger riktiga projekt.",
+            ], [
+                W("Consistent", "consistent", "adj", ["steady / regular", "последовательная / регулярная", "послідовна / регулярна", "konsekvent"]),
+                W("practice", "practice", "noun", ["repeated exercise", "практика", "практика", "övning"]),
+                W("beats", "beat", "verb", ["outperforms / defeats", "побеждает / превосходит", "перемагає / перевершує", "slår"]),
+                W("passive", "passive", "adj", ["without active effort", "пассивные", "пасивні", "passiva"]),
+                W("tutorials", "tutorial", "noun", ["step-by-step guides", "обучающие ролики", "навчальні відео", "instruktionsvideor"]),
+                W("whenever", "whenever", "conj", ["every time that", "всякий раз когда", "щоразу коли", "när helst"]),
+                W("you", "you", "pron", ["pronoun", "вы / ты", "ви / ти", "du"]),
+                W("build", "build", "verb", ["create / construct", "создаёте / строите", "створюєте / будуєте", "bygger"]),
+                W("real", "real", "adj", ["actual / genuine", "реальные", "реальні", "riktiga"]),
+                W("projects.", "project", "noun", ["undertakings / apps", "проекты", "проєкти", "projekt"]),
+            ]),
+            LINE(143, [
+                "Every small tool you ship teaches you something new.",
+                "Каждый небольшой инструмент, который вы выпускаете, учит вас чему-то новому.",
+                "Кожен невеликий інструмент, який ви випускаєте, навчає вас чогось нового.",
+                "Varje litet verktyg du släpper lär dig något nytt.",
+            ], [
+                W("Every", "every", "pron", ["each one", "каждый", "кожен", "varje"]),
+                W("small", "small", "adj", ["little / compact", "небольшой", "невеликий", "liten"]),
+                W("tool", "tool", "noun", ["instrument / utility", "инструмент", "інструмент", "verktyg"]),
+                W("you", "you", "pron", ["pronoun", "вы / ты", "ви / ти", "du"]),
+                W("ship", "ship", "verb", ["release / deliver", "выпускаете / отправляете", "випускаєте / відправляєте", "släpper / levererar"]),
+                W("teaches", "teach", "verb", ["instructs", "учит", "навчає", "lär"]),
+                W("something", "something", "pron", ["some thing", "что-то", "щось", "något"]),
+                W("new.", "new", "adj", ["not seen before", "новому", "нового", "nytt"]),
+            ]),
+            LINE(151, [
+                "Start with a tiny problem and solve it completely.",
+                "Начните с крошечной задачи и решите её полностью.",
+                "Почніть із крихітної задачі й розв'яжіть її повністю.",
+                "Börja med ett litet problem och lös det helt.",
+            ], [
+                W("Start", "start", "verb", ["begin", "начните", "почніть", "börja"]),
+                W("with", "with", "prep", ["using / from", "с / из", "з / із", "med"]),
+                W("a", "a", "art", ["one", "один (артикль)", "один (артикль)", "ett"]),
+                W("tiny", "tiny", "adj", ["very small", "крошечный", "крихітний", "pytteliten"]),
+                W("problem", "problem", "noun", ["challenge / task", "задача / проблема", "задача / проблема", "problem"]),
+                W("and", "and", "conj", ["plus", "и", "і / й", "och"]),
+                W("solve", "solve", "verb", ["figure out", "решите", "розв'яжіть", "lös"]),
+                W("it", "it", "pron", ["that thing", "её / это", "її / це", "det"]),
+                W("completely.", "completely", "adv", ["fully / entirely", "полностью", "повністю", "helt"]),
+            ]),
         ],
     },
     {
-        id: "de",
-        label: "🇩🇪 Deutsch",
-        lang: "de-DE",
-        code: "de",
-        channel: "Alltag & Wissen · 06:10",
-        title: "Wie man neue Wörter im Kontext behält",
+        id: "de", label: "🇩🇪 Deutsch", lang: "de-DE", code: "de", dur: 560,
+        channel: "Alltag & Wissen · 06:10", title: "Wie man neue Wörter im Kontext behält",
         lines: [
-            {
-                time: "03:04 / 09:20",
-                pct: 55,
-                trans: {
-                    en: "New vocabulary sticks much faster when you connect it to a vivid scene.",
-                    ru: "Новая лексика запоминается гораздо быстрее, когда вы связываете её с живой сценой.",
-                    uk: "Нова лексика запам'ятовується набагато швидше, коли ви пов'язуєте її з живою сценою.",
-                    sv: "Nya ord fastnar mycket snabbare när du kopplar dem till en tydlig scen.",
-                },
-                words: [
-                    { w: "Neue", lemma: "neu", pos: "adj", tr: { en: "new", ru: "новая", uk: "нова", sv: "nya" } },
-                    { w: "Wörter", lemma: "Wort", pos: "noun", tr: { en: "words", ru: "слова", uk: "слова", sv: "ord" } },
-                    { w: "bleiben", lemma: "bleiben", pos: "verb", tr: { en: "stay / stick", ru: "остаются / запоминаются", uk: "залишаються / запам'ятовуються", sv: "stannar kvar" } },
-                    { w: "viel", lemma: "viel", pos: "adv", tr: { en: "much", ru: "гораздо / намного", uk: "набагато", sv: "mycket" } },
-                    { w: "schneller", lemma: "schnell", pos: "adv", tr: { en: "faster", ru: "быстрее", uk: "швидше", sv: "snabbare" } },
-                    { w: "im", lemma: "in + dem", pos: "prep", tr: { en: "in the", ru: "в", uk: "у / в", sv: "i" } },
-                    { w: "Gedächtnis.", lemma: "Gedächtnis", pos: "noun", tr: { en: "memory", ru: "память", uk: "пам'ять", sv: "minnet" } },
-                ],
-            },
+            LINE(184, [
+                "New words stay in your memory much faster.",
+                "Новые слова запоминаются гораздо быстрее.",
+                "Нові слова запам'ятовуються набагато швидше.",
+                "Nya ord fastnar i minnet mycket snabbare.",
+            ], [
+                W("Neue", "neu", "adj", ["new", "новые", "нові", "nya"], "new, recent"),
+                W("Wörter", "Wort", "noun", ["words", "слова", "слова", "ord"], "a word (plural: Wörter)"),
+                W("bleiben", "bleiben", "verb", ["stay / stick", "остаются / запоминаются", "залишаються / запам'ятовуються", "stannar kvar"], "to stay, to remain"),
+                W("viel", "viel", "adv", ["much", "гораздо / намного", "набагато", "mycket"], "much, a lot"),
+                W("schneller", "schnell", "adv", ["faster", "быстрее", "швидше", "snabbare"], "faster (comparative of 'schnell')"),
+                W("im", "in + dem", "prep", ["in the", "в", "у / в", "i"], "in the (contraction of 'in dem')"),
+                W("Gedächtnis.", "Gedächtnis", "noun", ["memory", "память", "пам'ять", "minnet"], "memory; the ability to remember"),
+            ]),
+            LINE(192, [
+                "Repetition is the key to learning.",
+                "Повторение — ключ к обучению.",
+                "Повторення — ключ до навчання.",
+                "Repetition är nyckeln till lärande.",
+            ], [
+                W("Wiederholung", "Wiederholung", "noun", ["repetition", "повторение", "повторення", "upprepning"], "doing or saying something again"),
+                W("ist", "sein", "verb", ["is", "есть", "є", "är"], "to be (3rd person singular)"),
+                W("der", "der", "art", ["the", "определённый артикль", "означений артикль", "bestämd artikel"], "the (masculine, nominative)"),
+                W("Schlüssel", "Schlüssel", "noun", ["key", "ключ", "ключ", "nyckel"], "a key; something that opens a lock"),
+                W("zum", "zu + dem", "prep", ["to the", "к / для", "до / для", "till"], "to the (contraction of 'zu dem')"),
+                W("Lernen.", "Lernen", "noun", ["learning", "обучение", "навчання", "inlärning"], "learning; the act of studying"),
+            ]),
+            LINE(200, [
+                "Write the sentence down and say it out loud.",
+                "Запиши предложение и произнеси его вслух.",
+                "Запиши речення й вимов його вголос.",
+                "Skriv upp meningen och säg den högt.",
+            ], [
+                W("Schreib", "schreiben", "verb", ["write", "пиши", "пиши", "skriv"], "to write"),
+                W("dir", "du", "pron", ["for yourself", "себе", "собі", "åt dig"], "to you (dative of 'du')"),
+                W("den", "der", "art", ["the", "артикль", "артикль", "bestämd artikel"], "the (masculine, accusative)"),
+                W("Satz", "Satz", "noun", ["sentence", "предложение", "речення", "mening"], "a sentence"),
+                W("auf", "auf", "part", ["down (verb prefix)", "(отделяемая приставка)", "(відокремлюваний префікс)", "upp (verbpartikel)"], "up, on; part of 'aufschreiben'"),
+                W("und", "und", "conj", ["and", "и", "і / та", "och"], "and"),
+                W("sprich", "sprechen", "verb", ["speak / say", "произнеси", "вимов", "säg"], "to speak, to talk"),
+                W("ihn", "er", "pron", ["him / it", "его", "його", "honom / den"], "him, it (accusative of 'er')"),
+                W("laut.", "laut", "adv", ["loudly", "вслух / громко", "вголос / голосно", "högt"], "loud; aloud"),
+            ]),
         ],
     },
     {
-        id: "es",
-        label: "🇪🇸 Español",
-        lang: "es-ES",
-        code: "es",
-        channel: "Viajes y Cultura · 05:02",
-        title: "Un paseo por el mercado local por la mañana",
+        id: "es", label: "🇪🇸 Español", lang: "es-ES", code: "es", dur: 450,
+        channel: "Viajes y Cultura · 05:02", title: "Un paseo por el mercado local por la mañana",
         lines: [
-            {
-                time: "01:48 / 07:30",
-                pct: 31,
-                trans: {
-                    en: "Fresh fruit and warm bread fill the whole square with an amazing aroma.",
-                    ru: "Свежие фрукты и тёплый хлеб наполняют всю площадь потрясающим ароматом.",
-                    uk: "Свіжі фрукти й теплий хліб наповнюють усю площу неймовірним ароматом.",
-                    sv: "Färsk frukt och varmt bröd fyller hela torget med en fantastisk doft.",
-                },
-                words: [
-                    { w: "La", lemma: "el", pos: "art", tr: { en: "the", ru: "определённый артикль", uk: "означений артикль", sv: "bestämd artikel" } },
-                    { w: "fruta", lemma: "fruta", pos: "noun", tr: { en: "fruit", ru: "фрукты", uk: "фрукти", sv: "frukt" } },
-                    { w: "fresca", lemma: "fresco", pos: "adj", tr: { en: "fresh", ru: "свежие", uk: "свіжі", sv: "färsk" } },
-                    { w: "llena", lemma: "llenar", pos: "verb", tr: { en: "fills", ru: "наполняет", uk: "наповнює", sv: "fyller" } },
-                    { w: "toda", lemma: "todo", pos: "adj", tr: { en: "the whole", ru: "всю", uk: "усю", sv: "hela" } },
-                    { w: "la", lemma: "el", pos: "art", tr: { en: "the", ru: "артикль", uk: "артикль", sv: "den" } },
-                    { w: "plaza.", lemma: "plaza", pos: "noun", tr: { en: "square / plaza", ru: "площадь", uk: "площа", sv: "torget" } },
-                ],
-            },
+            LINE(108, [
+                "Fresh fruit fills the whole square.",
+                "Свежие фрукты наполняют всю площадь.",
+                "Свіжі фрукти наповнюють усю площу.",
+                "Färsk frukt fyller hela torget.",
+            ], [
+                W("La", "el", "art", ["the", "определённый артикль", "означений артикль", "bestämd artikel"], "the (feminine singular)"),
+                W("fruta", "fruta", "noun", ["fruit", "фрукты", "фрукти", "frukt"], "fruit"),
+                W("fresca", "fresco", "adj", ["fresh", "свежие", "свіжі", "färsk"], "fresh, cool"),
+                W("llena", "llenar", "verb", ["fills", "наполняет", "наповнює", "fyller"], "to fill"),
+                W("toda", "todo", "adj", ["the whole", "всю", "усю", "hela"], "all, whole"),
+                W("la", "el", "art", ["the", "артикль", "артикль", "den"], "the (feminine singular)"),
+                W("plaza.", "plaza", "noun", ["square / plaza", "площадь", "площа", "torget"], "a public square"),
+            ]),
+            LINE(116, [
+                "The vendors greet everyone with a smile.",
+                "Продавцы приветствуют всех с улыбкой.",
+                "Продавці вітають усіх з усмішкою.",
+                "Försäljarna hälsar på alla med ett leende.",
+            ], [
+                W("Los", "el", "art", ["the", "артикль (мн. ч.)", "артикль (мн.)", "bestämd artikel"], "the (masculine plural)"),
+                W("vendedores", "vendedor", "noun", ["vendors", "продавцы", "продавці", "försäljare"], "a person who sells things"),
+                W("saludan", "saludar", "verb", ["greet", "приветствуют", "вітають", "hälsar"], "to greet, to say hello"),
+                W("a", "a", "prep", ["(to) / at", "(предлог)", "(прийменник)", "till"], "to, at; also marks a person as the object"),
+                W("todos", "todo", "pron", ["everyone", "всех", "усіх", "alla"], "all, everyone"),
+                W("con", "con", "prep", ["with", "с", "з", "med"], "with"),
+                W("una", "uno", "art", ["a", "один (артикль)", "один (артикль)", "obestämd artikel"], "a, an (feminine)"),
+                W("sonrisa.", "sonrisa", "noun", ["smile", "улыбка", "усмішка", "leende"], "a smile; a happy look on the face"),
+            ]),
+            LINE(124, [
+                "How much do these tomatoes cost, please?",
+                "Сколько стоят эти помидоры, пожалуйста?",
+                "Скільки коштують ці помідори, будь ласка?",
+                "Hur mycket kostar de här tomaterna, tack?",
+            ], [
+                W("¿Cuánto", "cuánto", "adv", ["how much", "сколько", "скільки", "hur mycket"], "how much, how many"),
+                W("cuestan", "costar", "verb", ["cost", "стоят", "коштують", "kostar"], "to cost, to have a price"),
+                W("estos", "este", "pron", ["these", "эти", "ці", "dessa"], "this, these (masculine)"),
+                W("tomates,", "tomate", "noun", ["tomatoes", "помидоры", "помідори", "tomater"], "a red fruit eaten as a vegetable"),
+                W("por", "por", "prep", ["for", "ради / за", "заради / за", "för"], "for, by, through"),
+                W("favor?", "favor", "noun", ["favour", "любезность", "люб'язність", "tjänst"], "a kind act; 'por favor' means please"),
+            ]),
         ],
     },
 ];
+
+const POS_LABEL = {
+    verb: { en: "verb", ru: "глагол", uk: "дієслово", sv: "verb" },
+    noun: { en: "noun", ru: "сущ.", uk: "ім.", sv: "subst." },
+    adj: { en: "adj.", ru: "прил.", uk: "прикм.", sv: "adj." },
+    adv: { en: "adv.", ru: "нареч.", uk: "присл.", sv: "adv." },
+    pron: { en: "pron.", ru: "мест.", uk: "займ.", sv: "pron." },
+    prep: { en: "prep.", ru: "предлог", uk: "прийм.", sv: "prep." },
+    conj: { en: "conj.", ru: "союз", uk: "спол.", sv: "konj." },
+    art: { en: "article", ru: "артикль", uk: "артикль", sv: "artikel" },
+    part: { en: "particle", ru: "частица", uk: "частка", sv: "partikel" },
+};
+const UI_LANG_NAME = { en: "English", ru: "Русский", uk: "Українська", sv: "Svenska" };
+const LAST_LINE_LEN = 8; // сколько секунд показывается последняя строка клипа перед зацикливанием
+const CLEAN_RE = /[.,!?¿¡;:«»"]/g;
 
 const $ = (id) => document.getElementById(id);
 
 let uiLang = "en";
 let clipIndex = 0;
 let lineIndex = 0;
+let curTime = DEMO_CLIPS[0].lines[0].start;   // текущее время клипа, сек
 let isPlaying = true;
+let pausedByLookup = false;                    // пауза поставлена карточкой слова (автопауза) — при закрытии продолжим
+let demoVisible = true;
+let lastTick = performance.now();
+let hoverTimer = 0;
 let activeWordObj = null;
 const savedSessionWords = [];
 
@@ -415,6 +550,8 @@ function applyI18n() {
     document.querySelectorAll("[data-i18n]").forEach((el) => {
         el.textContent = t(el.dataset.i18n);
     });
+    document.querySelectorAll("[data-i18n-title]").forEach((el) => { el.title = t(el.dataset.i18nTitle); });
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
     renderDemo();
     renderSavedList();
 }
@@ -427,12 +564,67 @@ function speak(text, locale) {
     window.speechSynthesis.speak(u);
 }
 
+const fmtClock = (sec) => {
+    const s = Math.max(0, Math.floor(sec));
+    return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+};
+const curClip = () => DEMO_CLIPS[clipIndex];
+const clipEnd = (clip) => clip.lines[clip.lines.length - 1].start + LAST_LINE_LEN;
+function lineIdxAt(clip, time) {
+    let idx = 0;
+    clip.lines.forEach((l, i) => { if (time >= l.start) idx = i; });
+    return idx;
+}
+
+// ---------------------------------------------------------------- воспроизведение
 function setPlaying(next) {
     isPlaying = next;
+    lastTick = performance.now();
+    if (next) pausedByLookup = false;
     $("demoPlayBtn").textContent = isPlaying ? "⏸" : "▶";
     $("videoWave").classList.toggle("paused", !isPlaying);
 }
 
+function renderClock() {
+    const clip = curClip();
+    const pct = Math.min(100, (curTime / clip.dur) * 100);
+    $("demoTimeBadge").textContent = `${fmtClock(curTime)} / ${fmtClock(clip.dur)}`;
+    $("demoProgressFill").style.width = `${pct}%`;
+    $("demoProgressTrack").setAttribute("aria-valuenow", String(Math.round(pct)));
+}
+
+// Перемотка на произвольное время (в пределах субтитров клипа). Строка меняется, если время попало в другую
+function seekTo(time) {
+    const clip = curClip();
+    curTime = Math.min(Math.max(time, clip.lines[0].start), clipEnd(clip) - 0.01);
+    const idx = lineIdxAt(clip, curTime);
+    if (idx !== lineIndex) {
+        lineIndex = idx;
+        hidePopover(false);
+        renderLine();
+    }
+    renderClock();
+}
+function seekToLine(idx) {
+    const clip = curClip();
+    const i = (idx + clip.lines.length) % clip.lines.length;
+    lineIndex = -1; // принудительная перерисовка строки
+    seekTo(clip.lines[i].start);
+}
+
+function tick() {
+    const now = performance.now();
+    const dt = (now - lastTick) / 1000;
+    lastTick = now;
+    if (!isPlaying || !demoVisible || document.hidden) return;
+    const clip = curClip();
+    let next = curTime + dt;
+    if (next >= clipEnd(clip)) next = clip.lines[0].start; // зацикливаем демо
+    seekTo(next);
+}
+setInterval(tick, 250);
+
+// ---------------------------------------------------------------- рендер
 function renderPresets() {
     const host = $("demoPresets");
     host.textContent = "";
@@ -443,35 +635,103 @@ function renderPresets() {
         btn.textContent = clip.label;
         btn.addEventListener("click", () => {
             clipIndex = idx;
-            lineIndex = 0;
-            activeWordObj = null;
-            $("wordPopover").hidden = true;
+            hidePopover(false);
             setPlaying(true);
             renderPresets();
             renderDemo();
+            seekToLine(0);
         });
         host.appendChild(btn);
     });
 }
 
+function renderLine() {
+    const clip = curClip();
+    const line = clip.lines[Math.max(0, lineIndex)] || clip.lines[0];
+
+    const origHost = $("subOrigLine");
+    origHost.textContent = "";
+    line.words.forEach((wordItem) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sub-word";
+        btn.textContent = wordItem.w;
+        btn.addEventListener("click", () => { clearTimeout(hoverTimer); openWordPopover(wordItem, btn); });
+        btn.addEventListener("mouseenter", () => {
+            if (!$("demoHoverToggle").checked) return;
+            clearTimeout(hoverTimer);
+            hoverTimer = setTimeout(() => openWordPopover(wordItem, btn), 180);
+        });
+        btn.addEventListener("mouseleave", () => clearTimeout(hoverTimer));
+        origHost.appendChild(btn);
+    });
+
+    const transEl = $("subTransLine");
+    transEl.textContent = line.trans[uiLang] || line.trans.en;
+    transEl.classList.toggle("blurred", $("demoBlurToggle").checked);
+    transEl.classList.remove("revealed");
+}
+
+function renderDemo() {
+    const clip = curClip();
+    $("demoVideoChannel").textContent = clip.channel;
+    $("demoVideoTitle").textContent = clip.title;
+    lineIndex = lineIdxAt(clip, curTime);
+    hidePopover(false);
+    renderLine();
+    renderClock();
+}
+
+// ---------------------------------------------------------------- карточка слова (как в расширении)
+function hidePopover(resume) {
+    clearTimeout(hoverTimer);
+    $("wordPopover").hidden = true;
+    activeWordObj = null;
+    document.querySelectorAll(".sub-word").forEach((b) => b.classList.remove("active"));
+    if (resume && pausedByLookup) setPlaying(true);
+    else pausedByLookup = false;
+}
+
 function openWordPopover(wordItem, wordBtn) {
-    const clip = DEMO_CLIPS[clipIndex];
+    const clip = curClip();
     activeWordObj = { ...wordItem, langCode: clip.code, locale: clip.lang };
 
     document.querySelectorAll(".sub-word").forEach((b) => b.classList.remove("active"));
     if (wordBtn) wordBtn.classList.add("active");
 
-    if ($("demoAutoPauseToggle").checked) {
+    // Автопауза: ставим на паузу, а при закрытии карточки продолжаем (как в расширении)
+    if ($("demoAutoPauseToggle").checked && isPlaying) {
         setPlaying(false);
+        pausedByLookup = true;
     }
 
-    const cleanWord = wordItem.w.replace(/[.,!?¿¡;:«»"]/g, "");
+    const cleanWord = wordItem.w.replace(CLEAN_RE, "");
+    const translation = wordItem.tr[uiLang] || wordItem.tr.en;
+    const posLabel = (POS_LABEL[wordItem.pos] || {})[uiLang] || wordItem.pos;
+
     $("popWord").textContent = cleanWord;
-    $("popPos").textContent = wordItem.pos;
-    $("popTrans").textContent = wordItem.tr[uiLang] || wordItem.tr.en;
-    $("popLemma").textContent = wordItem.lemma && wordItem.lemma.toLowerCase() !== cleanWord.toLowerCase()
-        ? `Base: ${wordItem.lemma}`
-        : "";
+    $("popPos").textContent = posLabel;
+    $("popLangName").textContent = UI_LANG_NAME[uiLang] || uiLang;
+    $("popTrans").textContent = translation;
+
+    // Начальная форма: «лемма (часть речи) = перевод»
+    const lemmaEl = $("popLemma");
+    lemmaEl.textContent = "";
+    const hasLemma = wordItem.lemma && wordItem.lemma.toLowerCase() !== cleanWord.toLowerCase();
+    lemmaEl.hidden = !hasLemma;
+    if (hasLemma) {
+        const label = document.createElement("span");
+        label.className = "pop-lemma-lbl";
+        label.textContent = `${t("demo.base")}: `;
+        const b = document.createElement("b");
+        b.textContent = wordItem.lemma;
+        lemmaEl.append(label, b, document.createTextNode(` (${posLabel}) = ${translation}`));
+    }
+
+    // Английское определение (Wiktionary): как в расширении — только если язык видео и язык перевода не английские
+    const showGloss = Boolean(wordItem.gloss) && clip.code !== "en" && uiLang !== "en";
+    $("popGloss").hidden = !showGloss;
+    $("popGloss").textContent = showGloss ? `📖 ${wordItem.gloss}` : "";
 
     const alreadySaved = savedSessionWords.some(
         (s) => s.word.toLowerCase() === cleanWord.toLowerCase() && s.lang === clip.code
@@ -481,32 +741,6 @@ function openWordPopover(wordItem, wordBtn) {
     saveBtn.disabled = alreadySaved;
 
     $("wordPopover").hidden = false;
-}
-
-function renderDemo() {
-    const clip = DEMO_CLIPS[clipIndex];
-    const line = clip.lines[lineIndex] || clip.lines[0];
-
-    $("demoVideoChannel").textContent = clip.channel;
-    $("demoVideoTitle").textContent = clip.title;
-    $("demoTimeBadge").textContent = line.time;
-    $("demoProgressFill").style.width = `${line.pct}%`;
-
-    const origHost = $("subOrigLine");
-    origHost.textContent = "";
-    line.words.forEach((wordItem) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "sub-word";
-        btn.textContent = wordItem.w;
-        btn.addEventListener("click", () => openWordPopover(wordItem, btn));
-        origHost.appendChild(btn);
-    });
-
-    const transEl = $("subTransLine");
-    transEl.textContent = line.trans[uiLang] || line.trans.en;
-    transEl.classList.toggle("blurred", $("demoBlurToggle").checked);
-    transEl.classList.remove("revealed");
 }
 
 function renderSavedList() {
@@ -548,16 +782,11 @@ function renderSavedList() {
     });
 }
 
-// Event bindings
+// ---------------------------------------------------------------- события
 $("langSelect").addEventListener("change", (e) => {
     uiLang = e.target.value;
+    try { localStorage.setItem("polysub.lang", uiLang); } catch (err) {}
     applyI18n();
-});
-
-$("themeBtn").addEventListener("click", () => {
-    const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-    document.documentElement.dataset.theme = next;
-    $("themeBtn").textContent = next === "light" ? "🌙" : "☀️";
 });
 
 $("demoBlurToggle").addEventListener("change", () => {
@@ -566,41 +795,40 @@ $("demoBlurToggle").addEventListener("change", () => {
 });
 
 $("subTransLine").addEventListener("click", () => {
-    if ($("demoBlurToggle").checked) {
-        $("subTransLine").classList.toggle("revealed");
-    }
+    if ($("demoBlurToggle").checked) $("subTransLine").classList.toggle("revealed");
 });
 
-$("demoPlayBtn").addEventListener("click", () => setPlaying(!isPlaying));
+$("demoPlayBtn").addEventListener("click", () => {
+    if (isPlaying) { setPlaying(false); return; }
+    hidePopover(false); // «Пуск» при открытой карточке: закрываем её и продолжаем
+    setPlaying(true);
+});
+$("demoPrevBtn").addEventListener("click", () => seekToLine(lineIndex - 1));
+$("demoNextBtn").addEventListener("click", () => seekToLine(lineIndex + 1));
 
-$("demoPrevBtn").addEventListener("click", () => {
-    const clip = DEMO_CLIPS[clipIndex];
-    lineIndex = (lineIndex - 1 + clip.lines.length) % clip.lines.length;
-    $("wordPopover").hidden = true;
-    renderDemo();
+// Клик по полосе прогресса — перемотка; стрелки на полосе — предыдущая/следующая строка
+const track = $("demoProgressTrack");
+track.addEventListener("click", (e) => {
+    const rect = track.getBoundingClientRect();
+    const frac = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+    seekTo(frac * curClip().dur);
+});
+track.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); seekToLine(lineIndex + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); seekToLine(lineIndex - 1); }
 });
 
-$("demoNextBtn").addEventListener("click", () => {
-    const clip = DEMO_CLIPS[clipIndex];
-    lineIndex = (lineIndex + 1) % clip.lines.length;
-    $("wordPopover").hidden = true;
-    renderDemo();
-});
-
-$("popClose").addEventListener("click", () => {
-    $("wordPopover").hidden = true;
-    document.querySelectorAll(".sub-word").forEach((b) => b.classList.remove("active"));
-});
+$("popClose").addEventListener("click", () => hidePopover(true));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("wordPopover").hidden) hidePopover(true); });
 
 $("popSpeakBtn").addEventListener("click", () => {
     if (!activeWordObj) return;
-    const cleanWord = activeWordObj.w.replace(/[.,!?¿¡;:«»"]/g, "");
-    speak(cleanWord, activeWordObj.locale);
+    speak(activeWordObj.w.replace(CLEAN_RE, ""), activeWordObj.locale);
 });
 
 $("popSaveBtn").addEventListener("click", () => {
     if (!activeWordObj) return;
-    const cleanWord = activeWordObj.w.replace(/[.,!?¿¡;:«»"]/g, "");
+    const cleanWord = activeWordObj.w.replace(CLEAN_RE, "");
     const exists = savedSessionWords.some(
         (s) => s.word.toLowerCase() === cleanWord.toLowerCase() && s.lang === activeWordObj.langCode
     );
@@ -617,11 +845,23 @@ $("popSaveBtn").addEventListener("click", () => {
     $("popSaveBtn").disabled = true;
 });
 
-// Init
+// Демо идёт только пока плеер на экране
+if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => { demoVisible = entries[0].isIntersecting; lastTick = performance.now(); }, { threshold: 0.2 })
+        .observe($("playerShell"));
+}
+
+// ---------------------------------------------------------------- init
+let savedLang = null;
+try { savedLang = localStorage.getItem("polysub.lang"); } catch (e) {}
 const navLang = (navigator.language || "en").toLowerCase().split("-")[0];
-if (["en", "ru", "uk", "sv"].includes(navLang)) {
-    uiLang = navLang;
+const startLang = savedLang || navLang;
+if (["en", "ru", "uk", "sv"].includes(startLang)) {
+    uiLang = startLang;
     $("langSelect").value = uiLang;
 }
+let reduceMotion = false;
+try { reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
 renderPresets();
+setPlaying(!reduceMotion);
 applyI18n();

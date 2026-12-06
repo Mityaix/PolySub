@@ -867,3 +867,9 @@ body {
     .stat-item { padding: 12px; }
     .stat-val { font-size: 19px; }
 }
+
+
+@media (max-width: 600px) {
+    .brand-name { display: none; }
+    .header-controls .btn { padding: 0 10px; }
+}

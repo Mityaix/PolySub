@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#141414" />
+    <script src="theme.js?v=3"></script>
     <title>PolySub — Interactive Dual Subtitles & Vocabulary Builder for YouTube</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" />
@@ -11,9 +13,9 @@
     <meta property="og:url" content="https://mityaix.github.io/PolySub/" />
     <meta property="og:title" content="PolySub — Interactive Dual Subtitles &amp; Vocabulary Builder" />
     <meta property="og:image" content="https://mityaix.github.io/PolySub/icon48.png" />
-    <link rel="stylesheet" href="tokens.css?v=2" />
-    <link rel="stylesheet" href="landing.css?v=2" />
-    <link rel="stylesheet" href="landing-plus.css?v=2" />
+    <link rel="stylesheet" href="tokens.css?v=3" />
+    <link rel="stylesheet" href="landing.css?v=3" />
+    <link rel="stylesheet" href="landing-plus.css?v=3" />
 </head>
 <body>
 
@@ -38,7 +40,7 @@
                 <option value="uk">Українська</option>
                 <option value="sv">Svenska</option>
             </select>
-            <button id="themeBtn" class="icon-ctrl" type="button" title="Toggle theme" aria-label="Toggle theme">☀️</button>
+            <button id="themeBtn" type="button"></button>
             <a href="#install" class="btn btn-primary btn-sm" data-i18n="nav.install">Add to Chrome</a>
         </div>
     </div>
@@ -121,6 +123,10 @@
                         <input type="checkbox" id="demoAutoPauseToggle" checked />
                         <span data-i18n="demo.autopause">Auto-pause on lookup</span>
                     </label>
+                    <label class="toggle-chip">
+                        <input type="checkbox" id="demoHoverToggle" />
+                        <span data-i18n="demo.hover">Open card on hover</span>
+                    </label>
                 </div>
             </div>
 
@@ -143,10 +149,14 @@
                                     <span class="pop-word" id="popWord"></span>
                                     <span class="pop-pos" id="popPos"></span>
                                 </div>
-                                <button type="button" class="pop-close" id="popClose" aria-label="Close">×</button>
+                                <button type="button" class="pop-close" id="popClose" data-i18n-aria="demo.close" aria-label="Close">×</button>
                             </div>
-                            <div class="pop-trans" id="popTrans"></div>
+                            <div class="pop-row">
+                                <span class="pop-lang" id="popLangName"></span>
+                                <span class="pop-trans" id="popTrans"></span>
+                            </div>
                             <div class="pop-lemma" id="popLemma"></div>
+                            <div class="pop-gloss" id="popGloss" hidden></div>
                             <div class="pop-actions">
                                 <button type="button" class="pop-btn" id="popSpeakBtn">🔊 <span data-i18n="demo.speak">Pronounce</span></button>
                                 <button type="button" class="pop-btn accent" id="popSaveBtn">★ <span data-i18n="demo.save">Save word</span></button>
@@ -162,14 +172,14 @@
 
                     <!-- Player Controls -->
                     <div class="player-controls">
-                        <div class="progress-track" id="demoProgressTrack">
+                        <div class="progress-track" id="demoProgressTrack" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-i18n-aria="demo.seek" aria-label="Seek">
                             <div class="progress-fill" id="demoProgressFill"></div>
                         </div>
                         <div class="controls-row">
                             <div class="controls-left">
-                                <button type="button" class="ctrl-btn" id="demoPlayBtn" title="Play / Pause">⏸</button>
-                                <button type="button" class="ctrl-btn" id="demoPrevBtn" title="Previous line">⏮</button>
-                                <button type="button" class="ctrl-btn" id="demoNextBtn" title="Next line">⏭</button>
+                                <button type="button" class="ctrl-btn" id="demoPlayBtn" data-i18n-title="demo.play" data-i18n-aria="demo.play" title="Play / Pause" aria-label="Play / Pause">⏸</button>
+                                <button type="button" class="ctrl-btn" id="demoPrevBtn" data-i18n-title="demo.prev" data-i18n-aria="demo.prev" title="Previous line" aria-label="Previous line">⏮</button>
+                                <button type="button" class="ctrl-btn" id="demoNextBtn" data-i18n-title="demo.next" data-i18n-aria="demo.next" title="Next line" aria-label="Next line">⏭</button>
                                 <span class="time-badge" id="demoTimeBadge">01:12 / 05:40</span>
                             </div>
                             <div class="controls-right">
@@ -303,7 +313,10 @@
 
 <footer class="site-footer">
     <div class="container footer-inner">
-        <span>PolySub · Dual Subtitles &amp; Vocabulary Builder</span>
+        <div class="footer-left">
+            <span>PolySub · Dual Subtitles &amp; Vocabulary Builder</span>
+            <span class="ps-credit"><span class="ps-credit-av" aria-hidden="true">DZ</span><span><span data-i18n="credit.made">Made by</span> <b>Dmytrii Zhmaka</b></span></span>
+        </div>
         <div class="footer-links">
             <a href="#demo" data-i18n="nav.demo">Interactive Demo</a>
             <a href="#features" data-i18n="nav.features">Features</a>
@@ -312,7 +325,7 @@
     </div>
 </footer>
 
-<script src="landing.js?v=2"></script>
-<script src="sites.js?v=2"></script>
+<script src="landing.js?v=3"></script>
+<script src="sites.js?v=3"></script>
 </body>
 </html>

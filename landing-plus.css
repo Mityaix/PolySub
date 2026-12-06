@@ -109,3 +109,35 @@ body{letter-spacing:-.003em}
   .pp-toc a.on{border-bottom-color:var(--accent)}
   .pp-toc-title{display:none}
 }
+
+/* ---------- Смена темы: круговое раскрытие (View Transitions) ---------- */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+.header-controls .ps-theme-toggle { height: 34px; width: 60px; }
+.header-controls .ps-theme-toggle .tt-thumb { top: 4px; left: 4px; width: 24px; height: 24px; transform: translateX(26px); }
+:root[data-theme="light"] .header-controls .ps-theme-toggle .tt-thumb { transform: translateX(0); }
+.site-header, .privacy-box, .feat-card, .step-card, .sites-panel, .demo-vocab-panel, .hero-stats-card { transition: background-color .35s ease, border-color .35s ease; }
+:root[data-theme="light"] .hero { background: radial-gradient(60% 50% at 15% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%); }
+:root[data-theme="light"] .feat-card, :root[data-theme="light"] .step-card, :root[data-theme="light"] .hero-stats-card, :root[data-theme="light"] .demo-vocab-panel { box-shadow: 0 1px 2px rgba(20, 20, 10, .05), 0 8px 24px rgba(20, 20, 10, .05); }
+
+/* ---------- Карточка слова в демо: как в расширении ---------- */
+.pop-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 8px; }
+.pop-lang { color: #8a8a8a; font-size: 12px; flex: none; }
+.pop-row .pop-trans { margin: 0; color: #fbbf24; font-size: 16px; font-weight: 600; text-align: right; }
+.pop-lemma { margin-top: 7px; font-size: 12.5px; color: #b3b3b3; }
+.pop-lemma[hidden], .pop-gloss[hidden] { display: none; }
+.pop-lemma-lbl { color: #8a8a8a; }
+.pop-lemma b { color: #f1f1f1; font-weight: 600; }
+.pop-gloss { margin-top: 6px; font-size: 12.5px; color: #b3b3b3; }
+.pop-btn:disabled { opacity: .5; cursor: default; }
+.progress-track { cursor: pointer; position: relative; }
+.progress-track:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.progress-fill { transition: width .25s linear; }
+
+/* ---------- Подпись автора ---------- */
+.footer-left { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; }
+.site-footer .ps-credit { padding: 5px 12px 5px 6px; border: 1px solid var(--border); border-radius: 999px; background: var(--elevated); font-size: 12.5px; transition: border-color .15s; }
+.site-footer .ps-credit:hover { border-color: var(--accent); }
+.site-footer .ps-credit .ps-credit-av { width: 22px; height: 22px; }
+@media (max-width: 600px) { .header-controls .ps-theme-toggle { width: 52px; } .header-controls .ps-theme-toggle .tt-thumb { transform: translateX(20px); } :root[data-theme="light"] .header-controls .ps-theme-toggle .tt-thumb { transform: translateX(0); } }

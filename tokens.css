@@ -45,3 +45,44 @@
   color-scheme: light;
 }
 .ps-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- Плавная смена темы ---------- */
+html.ps-theme-anim, html.ps-theme-anim *, html.ps-theme-anim *::before, html.ps-theme-anim *::after {
+  transition: background-color .35s ease, border-color .35s ease, color .35s ease, fill .35s ease, stroke .35s ease, box-shadow .35s ease !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.ps-theme-anim, html.ps-theme-anim *, html.ps-theme-anim *::before, html.ps-theme-anim *::after { transition: none !important; }
+}
+
+/* ---------- Переключатель темы (солнце ↔ луна). Один компонент для лендинга, попапа, options и дашборда ---------- */
+.ps-theme-toggle {
+  position: relative; display: inline-flex; align-items: center; flex: none; width: 56px; height: 30px; padding: 0;
+  border-radius: 999px; border: 1px solid var(--ps-border-strong); background: var(--ps-inset); cursor: pointer; overflow: hidden;
+  transition: background-color .3s, border-color .3s; -webkit-tap-highlight-color: transparent;
+}
+.ps-theme-toggle:hover { border-color: var(--ps-accent); }
+.ps-theme-toggle:focus-visible { outline: 2px solid var(--ps-accent); outline-offset: 2px; }
+.ps-theme-toggle .tt-ico { position: absolute; top: 50%; width: 14px; height: 14px; margin-top: -7px; color: var(--ps-text-muted); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
+.ps-theme-toggle .tt-sun-bg { left: 8px; }
+.ps-theme-toggle .tt-moon-bg { right: 8px; }
+.ps-theme-toggle .tt-thumb {
+  position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--ps-accent); color: var(--ps-on-accent); box-shadow: 0 1px 5px rgba(0, 0, 0, .35);
+  transform: translateX(26px); transition: transform .45s cubic-bezier(.34, 1.45, .5, 1), background-color .3s;
+}
+.ps-theme-toggle .tt-thumb svg { grid-area: 1 / 1; width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .5s cubic-bezier(.34, 1.45, .5, 1), opacity .25s; }
+.ps-theme-toggle .tt-sun { opacity: 0; transform: rotate(-90deg) scale(.4); }
+.ps-theme-toggle .tt-moon { opacity: 1; transform: none; }
+:root[data-theme="light"] .ps-theme-toggle .tt-thumb { transform: translateX(0); }
+:root[data-theme="light"] .ps-theme-toggle .tt-sun { opacity: 1; transform: none; }
+:root[data-theme="light"] .ps-theme-toggle .tt-moon { opacity: 0; transform: rotate(90deg) scale(.4); }
+.ps-theme-toggle.sm { width: 46px; height: 26px; }
+.ps-theme-toggle.sm .tt-thumb { width: 18px; height: 18px; transform: translateX(20px); }
+.ps-theme-toggle.sm .tt-ico { display: none; }
+:root[data-theme="light"] .ps-theme-toggle.sm .tt-thumb { transform: translateX(0); }
+
+/* ---------- Подпись автора: аккуратная, но заметная ---------- */
+.ps-credit { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; line-height: 1.2; color: var(--ps-text-muted); text-decoration: none; }
+.ps-credit .ps-credit-av { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; flex: none; font-size: 8.5px; font-weight: 800; letter-spacing: .02em; background: var(--ps-accent-soft); color: var(--ps-accent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ps-accent) 45%, transparent); }
+.ps-credit b { font-weight: 650; color: var(--ps-text-2); transition: color .15s; }
+.ps-credit:hover b { color: var(--ps-accent); }

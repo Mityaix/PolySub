@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#141414" />
+    <script src="theme.js?v=3"></script>
     <title>Privacy Policy — PolySub</title>
     <meta name="description" content="PolySub privacy policy: local-first storage, no accounts, no analytics, no ads. What is stored, what is sent to translation services and how to delete it." />
     <link rel="icon" type="image/png" href="icon48.png" />
@@ -11,11 +13,11 @@
     <meta property="og:url" content="https://mityaix.github.io/PolySub/privacy.html" />
     <meta property="og:title" content="Privacy Policy — PolySub" />
     <meta property="og:image" content="https://mityaix.github.io/PolySub/icon48.png" />
-    <link rel="stylesheet" href="tokens.css?v=2" />
+    <link rel="stylesheet" href="tokens.css?v=3" />
     <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" />
-    <link rel="stylesheet" href="landing.css?v=2" />
-    <link rel="stylesheet" href="landing-plus.css?v=2" />
+    <link rel="stylesheet" href="landing.css?v=3" />
+    <link rel="stylesheet" href="landing-plus.css?v=3" />
 </head>
 <body>
 
@@ -32,7 +34,7 @@
                 <option value="uk">Українська</option>
                 <option value="sv">Svenska</option>
             </select>
-            <button id="themeBtn" class="icon-ctrl" type="button" title="Toggle theme" aria-label="Toggle theme">☀️</button>
+            <button id="themeBtn" type="button"></button>
         </div>
     </div>
 </header>
@@ -57,13 +59,16 @@
 
 <footer class="site-footer">
     <div class="container footer-inner">
-        <span>PolySub · Dual Subtitles &amp; Vocabulary Builder</span>
+        <div class="footer-left">
+            <span>PolySub · Dual Subtitles &amp; Vocabulary Builder</span>
+            <span class="ps-credit"><span class="ps-credit-av" aria-hidden="true">DZ</span><span><span data-i18n="credit.made">Made by</span> <b>Dmytrii Zhmaka</b></span></span>
+        </div>
         <div class="footer-links">
             <a href="index.html">PolySub</a>
         </div>
     </div>
 </footer>
 
-<script src="privacy.js?v=2"></script>
+<script src="privacy.js?v=3"></script>
 </body>
 </html>

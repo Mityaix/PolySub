@@ -11,6 +11,7 @@ const I18N = {
         "pp.updated": "Last updated: 5 December 2026",
         "pp.lead": "PolySub is built to work on your device. This page explains in plain language what the extension and this website store, what leaves your device, and the choices you have.",
         "pp.back": "← Back to PolySub",
+        "credit.made": "Made by",
         "pp.toc": "Contents",
         "pp.contactLine": "Contact",
         "pp.contactGeneric": "Use the Feedback section in the extension's settings, or the support link on the Chrome Web Store listing.",
@@ -110,6 +111,7 @@ const I18N = {
         "pp.updated": "Последнее обновление: 5 декабря 2026",
         "pp.lead": "PolySub работает на вашем устройстве. На этой странице простыми словами описано, что расширение и этот сайт хранят, что покидает ваше устройство и какие у вас есть возможности выбора.",
         "pp.back": "← Назад к PolySub",
+        "credit.made": "Сделал",
         "pp.toc": "Содержание",
         "pp.contactLine": "Контакты",
         "pp.contactGeneric": "Воспользуйтесь разделом «Обратная связь» в настройках расширения или ссылкой поддержки на странице в Chrome Web Store.",
@@ -209,6 +211,7 @@ const I18N = {
         "pp.updated": "Останнє оновлення: 5 грудня 2026",
         "pp.lead": "PolySub працює на вашому пристрої. На цій сторінці простими словами описано, що розширення та цей сайт зберігають, що залишає ваш пристрій і які у вас є варіанти вибору.",
         "pp.back": "← Назад до PolySub",
+        "credit.made": "Створив",
         "pp.toc": "Зміст",
         "pp.contactLine": "Контакти",
         "pp.contactGeneric": "Скористайтеся розділом «Зворотний зв’язок» у налаштуваннях розширення або посиланням підтримки на сторінці в Chrome Web Store.",
@@ -308,6 +311,7 @@ const I18N = {
         "pp.updated": "Senast uppdaterad: 5 december 2026",
         "pp.lead": "PolySub är byggt för att fungera på din enhet. Den här sidan förklarar på ett enkelt sätt vad tillägget och webbplatsen lagrar, vad som lämnar din enhet och vilka val du har.",
         "pp.back": "← Tillbaka till PolySub",
+        "credit.made": "Skapad av",
         "pp.toc": "Innehåll",
         "pp.contactLine": "Kontakt",
         "pp.contactGeneric": "Använd avsnittet Feedback i tilläggets inställningar eller supportlänken i Chrome Web Store.",
@@ -517,21 +521,13 @@ function init() {
     uiLang = I18N[saved] ? saved : (I18N[nav] ? nav : "en");
     $("langSelect").value = uiLang;
 
-    const theme = store.get("polysub.theme");
-    if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
-    $("themeBtn").textContent = document.documentElement.dataset.theme === "light" ? "🌙" : "☀️";
+    // Тему выставляет и переключает theme.js (общий для лендинга и этой страницы)
 
     $("langSelect").addEventListener("change", (e) => {
         uiLang = e.target.value;
         store.set("polysub.lang", uiLang);
         render();
         initSpyRefresh();
-    });
-    $("themeBtn").addEventListener("click", () => {
-        const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-        document.documentElement.dataset.theme = next;
-        store.set("polysub.theme", next);
-        $("themeBtn").textContent = next === "light" ? "🌙" : "☀️";
     });
     render();
     initSpy();
