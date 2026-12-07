@@ -670,6 +670,27 @@ function renderLine() {
     transEl.textContent = line.trans[uiLang] || line.trans.en;
     transEl.classList.toggle("blurred", $("demoBlurToggle").checked);
     transEl.classList.remove("revealed");
+    syncTransA11y();
+}
+
+// Размытый перевод — это div, поэтому, пока он скрыт, делаем его кнопкой для клавиатуры и скринридеров:
+// Tab — фокус, Enter/Пробел — показать или скрыть (мышь по-прежнему раскрывает наведением и кликом).
+function syncTransA11y() {
+    const el = $("subTransLine");
+    if ($("demoBlurToggle").checked) {
+        el.setAttribute("role", "button");
+        el.tabIndex = 0;
+        el.setAttribute("aria-pressed", String(el.classList.contains("revealed")));
+    } else {
+        el.removeAttribute("role");
+        el.removeAttribute("tabindex");
+        el.removeAttribute("aria-pressed");
+    }
+}
+function toggleTransReveal() {
+    if (!$("demoBlurToggle").checked) return;
+    $("subTransLine").classList.toggle("revealed");
+    syncTransA11y();
 }
 
 function renderDemo() {
@@ -792,10 +813,15 @@ $("langSelect").addEventListener("change", (e) => {
 $("demoBlurToggle").addEventListener("change", () => {
     $("subTransLine").classList.toggle("blurred", $("demoBlurToggle").checked);
     $("subTransLine").classList.remove("revealed");
+    syncTransA11y();
 });
 
-$("subTransLine").addEventListener("click", () => {
-    if ($("demoBlurToggle").checked) $("subTransLine").classList.toggle("revealed");
+$("subTransLine").addEventListener("click", toggleTransReveal);
+$("subTransLine").addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
+    if (!$("demoBlurToggle").checked) return;
+    e.preventDefault();   // пробел иначе прокрутит страницу
+    toggleTransReveal();
 });
 
 $("demoPlayBtn").addEventListener("click", () => {

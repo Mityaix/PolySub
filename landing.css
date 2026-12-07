@@ -562,6 +562,12 @@ body {
     filter: none;
 }
 
+.sub-trans[role="button"]:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
 /* Player Footer Controls */
 .player-controls {
     background: #101010;
