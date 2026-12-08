@@ -36,7 +36,9 @@ const I18N = {
         "pp.s3.l4.d": "urplay.se: finds the subtitle track the player uses.",
         "pp.s3.l5.n": "HDrezka",
         "pp.s3.l5.d": "rezka.ag, hdrezka.ag, rezka.cc, hdrezka.cc: finds the subtitle file the player loads, including when you switch the subtitle language in the player.",
-        "pp.s3.p2": "On SVT Play, SVT Barn, UR Play and HDrezka the extension observes the page's own network requests (fetch/XHR) only to recognise subtitle files and links to them. Everything else in those responses is ignored, and is neither stored nor sent anywhere. PolySub does not read forms, passwords, messages, cookies or any other part of these sites, and does not collect your browsing history.",
+        "pp.s3.l6.n": "TED",
+        "pp.s3.l6.d": "ted.com: finds the subtitle track the player uses and, if there is none, reads the caption text the player shows on screen.",
+        "pp.s3.p2": "On SVT Play, SVT Barn, UR Play, HDrezka and TED the extension observes the page's own network requests (fetch/XHR) only to recognise subtitle files and links to them. Everything else in those responses is ignored, and is neither stored nor sent anywhere. PolySub does not read forms, passwords, messages, cookies or any other part of these sites, and does not collect your browsing history.",
         // </sync:pp-s3>
         "pp.s4.t": "What is stored on your device",
         "pp.s4.p1": "Everything below is kept in chrome.storage.local inside your browser profile.",
@@ -75,7 +77,7 @@ const I18N = {
         "pp.s6.l1.d": "saves settings and vocabulary locally.",
         "pp.s6.l2.n": "Sites where PolySub runs",
         // <sync:pp-s6 en>
-        "pp.s6.l2.d": "YouTube, SVT Play, SVT Barn, UR Play and HDrezka domains (see above): needed to show subtitles over the video.",
+        "pp.s6.l2.d": "YouTube, SVT Play, SVT Barn, UR Play, HDrezka and TED domains (see above): needed to show subtitles over the video.",
         // </sync:pp-s6>
         "pp.s6.l3.n": "Translation services",
         "pp.s6.l3.d": "translate.googleapis.com, api.mymemory.translated.net, en.wiktionary.org: needed for translation and dictionary lookups.",
@@ -84,7 +86,7 @@ const I18N = {
         "pp.s6.l5.n": "Keyboard shortcut",
         "pp.s6.l5.d": "Alt+Shift+P toggles PolySub; you can change it at chrome://extensions/shortcuts.",
         "pp.s6.l6.n": "Sites you enable yourself",
-        "pp.s6.l6.d": "scripting, activeTab and optional access to https sites: used only when you press Enable on a site that is not in the built-in list. Access is requested for that site only, stays on your device and can be removed in PolySub settings or in Chrome.",
+        "pp.s6.l6.d": "scripting, activeTab and optional access to https sites: used only when you press Enable on a site that is not in the built-in list. Access is requested for that site only, stays on your device and can be removed in PolySub settings or in Chrome. When you open the popup, it also checks the current page locally for embedded players from other domains (the addresses of its iframes) so it can offer to enable PolySub there; this list is not stored or sent anywhere.",
         "pp.s7.t": "What we never do",
         "pp.s7.l1": "Sell or rent your data.",
         "pp.s7.l2": "Show ads, or let advertisers use the extension.",
@@ -144,7 +146,9 @@ const I18N = {
         "pp.s3.l4.d": "urplay.se: находит дорожку субтитров, которую использует плеер.",
         "pp.s3.l5.n": "HDrezka",
         "pp.s3.l5.d": "rezka.ag, hdrezka.ag, rezka.cc, hdrezka.cc: находит файл субтитров, который загружает плеер, в том числе при смене языка субтитров в плеере.",
-        "pp.s3.p2": "На SVT Play, SVT Barn, UR Play и HDrezka расширение наблюдает за сетевыми запросами самой страницы (fetch/XHR) только для того, чтобы распознать файлы субтитров и ссылки на них. Всё остальное в этих ответах игнорируется, не сохраняется и никуда не отправляется. PolySub не читает формы, пароли, сообщения, cookie и другие части этих сайтов и не собирает историю вашего просмотра сайтов.",
+        "pp.s3.l6.n": "TED",
+        "pp.s3.l6.d": "ted.com: находит дорожку субтитров, которую использует плеер, а если её нет — читает текст субтитров, который плеер показывает на экране.",
+        "pp.s3.p2": "На SVT Play, SVT Barn, UR Play, HDrezka и TED расширение наблюдает за сетевыми запросами самой страницы (fetch/XHR) только для того, чтобы распознать файлы субтитров и ссылки на них. Всё остальное в этих ответах игнорируется, не сохраняется и никуда не отправляется. PolySub не читает формы, пароли, сообщения, cookie и другие части этих сайтов и не собирает историю вашего просмотра сайтов.",
         // </sync:pp-s3>
         "pp.s4.t": "Что хранится на вашем устройстве",
         "pp.s4.p1": "Всё перечисленное ниже хранится в chrome.storage.local внутри вашего профиля браузера.",
@@ -183,7 +187,7 @@ const I18N = {
         "pp.s6.l1.d": "локальное сохранение настроек и словаря.",
         "pp.s6.l2.n": "Сайты, на которых работает PolySub",
         // <sync:pp-s6 ru>
-        "pp.s6.l2.d": "домены YouTube, SVT Play, SVT Barn, UR Play и HDrezka (см. выше): нужны для показа субтитров поверх видео.",
+        "pp.s6.l2.d": "домены YouTube, SVT Play, SVT Barn, UR Play, HDrezka и TED (см. выше): нужны для показа субтитров поверх видео.",
         // </sync:pp-s6>
         "pp.s6.l3.n": "Сервисы перевода",
         "pp.s6.l3.d": "translate.googleapis.com, api.mymemory.translated.net, en.wiktionary.org: нужны для перевода и словарных запросов.",
@@ -192,7 +196,7 @@ const I18N = {
         "pp.s6.l5.n": "Сочетание клавиш",
         "pp.s6.l5.d": "Alt+Shift+P включает и выключает PolySub; изменить его можно на chrome://extensions/shortcuts.",
         "pp.s6.l6.n": "Сайты, которые включаете вы",
-        "pp.s6.l6.d": "scripting, activeTab и необязательный доступ к https-сайтам: используются только когда вы нажимаете «Включить» на сайте, которого нет во встроенном списке. Доступ запрашивается только к этому сайту, остаётся на вашем устройстве и снимается в настройках PolySub или в Chrome.",
+        "pp.s6.l6.d": "scripting, activeTab и необязательный доступ к https-сайтам: используются только когда вы нажимаете «Включить» на сайте, которого нет во встроенном списке. Доступ запрашивается только к этому сайту, остаётся на вашем устройстве и снимается в настройках PolySub или в Chrome. При открытии popup расширение также локально проверяет текущую страницу на встроенные плееры с других доменов (адреса её iframe), чтобы предложить включить PolySub и там; этот список нигде не сохраняется и никуда не отправляется.",
         "pp.s7.t": "Чего мы никогда не делаем",
         "pp.s7.l1": "Не продаём и не сдаём в аренду ваши данные.",
         "pp.s7.l2": "Не показываем рекламу и не позволяем рекламодателям использовать расширение.",
@@ -252,7 +256,9 @@ const I18N = {
         "pp.s3.l4.d": "urplay.se: знаходить доріжку субтитрів, яку використовує плеєр.",
         "pp.s3.l5.n": "HDrezka",
         "pp.s3.l5.d": "rezka.ag, hdrezka.ag, rezka.cc, hdrezka.cc: знаходить файл субтитрів, який завантажує плеєр, зокрема під час зміни мови субтитрів у плеєрі.",
-        "pp.s3.p2": "На SVT Play, SVT Barn, UR Play і HDrezka розширення спостерігає за мережевими запитами самої сторінки (fetch/XHR) лише для того, щоб розпізнати файли субтитрів і посилання на них. Усе інше в цих відповідях ігнорується, не зберігається і нікуди не надсилається. PolySub не читає форми, паролі, повідомлення, cookie та інші частини цих сайтів і не збирає історію ваших переглядів.",
+        "pp.s3.l6.n": "TED",
+        "pp.s3.l6.d": "ted.com: знаходить доріжку субтитрів, яку використовує плеєр, а якщо її немає — читає текст субтитрів, який плеєр показує на екрані.",
+        "pp.s3.p2": "На SVT Play, SVT Barn, UR Play, HDrezka і TED розширення спостерігає за мережевими запитами самої сторінки (fetch/XHR) лише для того, щоб розпізнати файли субтитрів і посилання на них. Усе інше в цих відповідях ігнорується, не зберігається і нікуди не надсилається. PolySub не читає форми, паролі, повідомлення, cookie та інші частини цих сайтів і не збирає історію ваших переглядів.",
         // </sync:pp-s3>
         "pp.s4.t": "Що зберігається на вашому пристрої",
         "pp.s4.p1": "Усе перелічене нижче зберігається в chrome.storage.local усередині вашого профілю браузера.",
@@ -291,7 +297,7 @@ const I18N = {
         "pp.s6.l1.d": "локальне збереження налаштувань і словника.",
         "pp.s6.l2.n": "Сайти, на яких працює PolySub",
         // <sync:pp-s6 uk>
-        "pp.s6.l2.d": "домени YouTube, SVT Play, SVT Barn, UR Play і HDrezka (див. вище): потрібні для показу субтитрів поверх відео.",
+        "pp.s6.l2.d": "домени YouTube, SVT Play, SVT Barn, UR Play, HDrezka і TED (див. вище): потрібні для показу субтитрів поверх відео.",
         // </sync:pp-s6>
         "pp.s6.l3.n": "Сервіси перекладу",
         "pp.s6.l3.d": "translate.googleapis.com, api.mymemory.translated.net, en.wiktionary.org: потрібні для перекладу та словникових запитів.",
@@ -300,7 +306,7 @@ const I18N = {
         "pp.s6.l5.n": "Комбінація клавіш",
         "pp.s6.l5.d": "Alt+Shift+P вмикає й вимикає PolySub; змінити її можна на chrome://extensions/shortcuts.",
         "pp.s6.l6.n": "Сайти, які вмикаєте ви",
-        "pp.s6.l6.d": "scripting, activeTab і необов’язковий доступ до https-сайтів: використовуються лише коли ви натискаєте «Увімкнути» на сайті, якого немає у вбудованому списку. Доступ запитується лише до цього сайту, залишається на вашому пристрої й скасовується в налаштуваннях PolySub або в Chrome.",
+        "pp.s6.l6.d": "scripting, activeTab і необов’язковий доступ до https-сайтів: використовуються лише коли ви натискаєте «Увімкнути» на сайті, якого немає у вбудованому списку. Доступ запитується лише до цього сайту, залишається на вашому пристрої й скасовується в налаштуваннях PolySub або в Chrome. Під час відкриття popup розширення також локально перевіряє поточну сторінку на вбудовані плеєри з інших доменів (адреси її iframe), щоб запропонувати ввімкнути PolySub і там; цей список ніде не зберігається й нікуди не надсилається.",
         "pp.s7.t": "Чого ми ніколи не робимо",
         "pp.s7.l1": "Не продаємо й не здаємо в оренду ваші дані.",
         "pp.s7.l2": "Не показуємо рекламу й не дозволяємо рекламодавцям використовувати розширення.",
@@ -360,7 +366,9 @@ const I18N = {
         "pp.s3.l4.d": "urplay.se: hittar undertextspåret som spelaren använder.",
         "pp.s3.l5.n": "HDrezka",
         "pp.s3.l5.d": "rezka.ag, hdrezka.ag, rezka.cc, hdrezka.cc: hittar undertextfilen som spelaren laddar, även när du byter undertextspråk i spelaren.",
-        "pp.s3.p2": "På SVT Play, SVT Barn, UR Play och HDrezka tittar tillägget på sidans egna nätverksanrop (fetch/XHR) bara för att känna igen undertextfiler och länkar till dem. Allt annat i svaren ignoreras och varken sparas eller skickas någonstans. PolySub läser inte formulär, lösenord, meddelanden, cookies eller andra delar av webbplatserna och samlar inte in din surfhistorik.",
+        "pp.s3.l6.n": "TED",
+        "pp.s3.l6.d": "ted.com: hittar undertextspåret som spelaren använder och läser, om inget finns, undertexten som spelaren visar på skärmen.",
+        "pp.s3.p2": "På SVT Play, SVT Barn, UR Play, HDrezka och TED tittar tillägget på sidans egna nätverksanrop (fetch/XHR) bara för att känna igen undertextfiler och länkar till dem. Allt annat i svaren ignoreras och varken sparas eller skickas någonstans. PolySub läser inte formulär, lösenord, meddelanden, cookies eller andra delar av webbplatserna och samlar inte in din surfhistorik.",
         // </sync:pp-s3>
         "pp.s4.t": "Vad som lagras på din enhet",
         "pp.s4.p1": "Allt nedan sparas i chrome.storage.local i din webbläsarprofil.",
@@ -399,7 +407,7 @@ const I18N = {
         "pp.s6.l1.d": "sparar inställningar och ordförråd lokalt.",
         "pp.s6.l2.n": "Webbplatser där PolySub körs",
         // <sync:pp-s6 sv>
-        "pp.s6.l2.d": "domäner för YouTube, SVT Play, SVT Barn, UR Play och HDrezka (se ovan): behövs för att visa undertexter över videon.",
+        "pp.s6.l2.d": "domäner för YouTube, SVT Play, SVT Barn, UR Play, HDrezka och TED (se ovan): behövs för att visa undertexter över videon.",
         // </sync:pp-s6>
         "pp.s6.l3.n": "Översättningstjänster",
         "pp.s6.l3.d": "translate.googleapis.com, api.mymemory.translated.net, en.wiktionary.org: behövs för översättning och ordboksuppslag.",
@@ -408,7 +416,7 @@ const I18N = {
         "pp.s6.l5.n": "Kortkommando",
         "pp.s6.l5.d": "Alt+Skift+P slår på och av PolySub; du kan ändra det på chrome://extensions/shortcuts.",
         "pp.s6.l6.n": "Sajter du slår på själv",
-        "pp.s6.l6.d": "scripting, activeTab och valfri åtkomst till https-sajter: används bara när du trycker på Slå på på en sajt som inte finns i den inbyggda listan. Åtkomst begärs bara för den sajten, stannar på din enhet och kan tas bort i PolySubs inställningar eller i Chrome.",
+        "pp.s6.l6.d": "scripting, activeTab och valfri åtkomst till https-sajter: används bara när du trycker på Slå på på en sajt som inte finns i den inbyggda listan. Åtkomst begärs bara för den sajten, stannar på din enhet och kan tas bort i PolySubs inställningar eller i Chrome. När du öppnar popupen kontrollerar tillägget dessutom lokalt om den aktuella sidan har inbäddade spelare från andra domäner (adresserna till dess iframes) för att kunna erbjuda att slå på PolySub även där; listan sparas eller skickas ingenstans.",
         "pp.s7.t": "Vad vi aldrig gör",
         "pp.s7.l1": "Säljer eller hyr ut dina data.",
         "pp.s7.l2": "Visar reklam eller låter annonsörer använda tillägget.",
@@ -444,7 +452,7 @@ const I18N = {
 const SECTIONS = [
     { id: "s1", items: ["l1", "l2", "l3", "l4", "l5"] },
     { id: "s2", p: ["p1"] },
-    { id: "s3", p: ["p1"], nd: [/*sync:pp-nd*/"l1", "l2", "l3", "l4", "l5"/*end*/], tail: ["p2"] },
+    { id: "s3", p: ["p1"], nd: [/*sync:pp-nd*/"l1", "l2", "l3", "l4", "l5", "l6"/*end*/], tail: ["p2"] },
     { id: "s4", p: ["p1"], nd: ["l1", "l2", "l3", "l4", "l5", "l6"], tail: ["p2"] },
     { id: "s5", p: ["p1"], nd: ["l1", "l2", "l3", "l4", "l5", "l6", "l7"], tail: ["p2"] },
     { id: "s6", nd: ["l1", "l2", "l6", "l3", "l4", "l5"] },
