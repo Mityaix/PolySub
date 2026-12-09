@@ -112,10 +112,7 @@ body{letter-spacing:-.003em}
   .pp-toc-title{display:none}
 }
 
-/* ---------- Смена темы: круговое раскрытие (View Transitions) ---------- */
-::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-::view-transition-old(root) { z-index: 1; }
-::view-transition-new(root) { z-index: 2; }
+/* Круговое раскрытие при смене темы (::view-transition-*) теперь в tokens.css */
 .header-controls .ps-theme-toggle { height: 34px; width: 60px; }
 .header-controls .ps-theme-toggle .tt-thumb { top: 4px; left: 4px; width: 24px; height: 24px; transform: translateX(26px); }
 :root[data-theme="light"] .header-controls .ps-theme-toggle .tt-thumb { transform: translateX(0); }

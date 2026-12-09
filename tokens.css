@@ -54,6 +54,15 @@ html.ps-theme-anim, html.ps-theme-anim *, html.ps-theme-anim *::before, html.ps-
   html.ps-theme-anim, html.ps-theme-anim *, html.ps-theme-anim *::before, html.ps-theme-anim *::after { transition: none !important; }
 }
 
+/* ---------- Смена темы: круговое раскрытие от кнопки (View Transitions) ----------
+   Запускается из applyTheme (shared.js) и landing/theme.js; сам круг рисуется скриптом (clip-path у ::view-transition-new(root)). */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+}
+
 /* ---------- Переключатель темы (солнце ↔ луна). Один компонент для лендинга, попапа, options и дашборда ---------- */
 .ps-theme-toggle {
   position: relative; display: inline-flex; align-items: center; flex: none; width: 56px; height: 30px; padding: 0;
