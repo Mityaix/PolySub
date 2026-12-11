@@ -7,7 +7,7 @@
 (function () {
     var KEY = "polysub.theme";
     var root = document.documentElement;
-    var COLORS = { dark: "#141414", light: "#f6f6f4" }; // как --ps-bg в tokens.css
+    var COLORS = { dark: "#141414", light: "#fbf4e2" }; // как --ps-bg в tokens.css
 
     var LABEL = {
         en: "Switch between light and dark theme",

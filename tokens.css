@@ -31,17 +31,19 @@
   --ps-fs-sm: 12px; --ps-fs: 14px; --ps-fs-lg: 18px; --ps-fs-xl: 28px;
   color-scheme: dark;
 }
-/* Светлая тема (options и web): <html data-theme="light"> */
+/* Светлая тема (options и web): <html data-theme="light"> — «молоко и кофе с молоком».
+   Крем #fbf4e2 — фон, коричневый #6a3d26 — акцент (контраст крема на нём 8.3:1), эспрессо #2a1c14 — текст.
+   Золотой #e6af4b в токены не входит: контраст на креме 1.8:1, годится только для декора (метки, ручка переключателя). */
 :root[data-theme="light"] {
-  --ps-bg: #f6f6f4; --ps-surface: #ffffff; --ps-elevated: #ffffff; --ps-table: #fafaf8;
-  --ps-border: #e4e4e0; --ps-border-strong: #c9c9c3;
-  --ps-text: #1b1b1b; --ps-text-2: #52524d; --ps-text-muted: #7a7a74;
-  --ps-accent: #d97706; --ps-accent-strong: #b45309; --ps-on-accent: #ffffff;
-  --ps-shadow: 0 6px 24px rgba(0, 0, 0, .12);
-  --ps-hover: #efefeb; --ps-inset: #f1f1ee;
-  --ps-accent-soft: rgba(217, 119, 6, .12);
-  --ps-ok: #059669; --ps-warn: #b45309; --ps-err: #dc2626; --ps-info: #2563eb;
-  --ps-ok-soft: rgba(5, 150, 105, .12); --ps-warn-soft: rgba(180, 83, 9, .12); --ps-err-soft: rgba(220, 38, 38, .1);
+  --ps-bg: #fbf4e2; --ps-surface: #fefaf0; --ps-elevated: #fefaf0; --ps-table: #fcf6e8;
+  --ps-border: #e9dcc3; --ps-border-strong: #d2c1a2;
+  --ps-text: #2a1c14; --ps-text-2: #5b4636; --ps-text-muted: #7d6a57;
+  --ps-accent: #6a3d26; --ps-accent-strong: #52301d; --ps-on-accent: #fbf4e2;
+  --ps-shadow: 0 6px 24px rgba(60, 35, 15, .14);
+  --ps-hover: #f1e6cc; --ps-inset: #f4ead4;
+  --ps-accent-soft: rgba(106, 61, 38, .12);
+  --ps-ok: #059669; --ps-warn: #946200; --ps-err: #dc2626; --ps-info: #2563eb;
+  --ps-ok-soft: rgba(5, 150, 105, .12); --ps-warn-soft: rgba(230, 175, 75, .22); --ps-err-soft: rgba(220, 38, 38, .1);
   color-scheme: light;
 }
 .ps-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
