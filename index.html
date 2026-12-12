@@ -150,21 +150,21 @@
                         <!-- Interactive Word Popover Card -->
                         <div class="ps-popover" id="wordPopover" hidden>
                             <div class="pop-top">
-                                <div>
-                                    <span class="pop-word" id="popWord"></span>
-                                    <span class="pop-pos" id="popPos"></span>
-                                </div>
+                                <span class="pop-word" id="popWord"></span>
+                                <button type="button" class="pop-ico" id="popSpeakBtn" data-i18n-aria="demo.speak" aria-label="Pronounce"></button>
                                 <button type="button" class="pop-close" id="popClose" data-i18n-aria="demo.close" aria-label="Close">×</button>
                             </div>
+                            <div class="pop-lemma"><span id="popPos"></span><span id="popLemma"></span></div>
                             <div class="pop-row">
-                                <span class="pop-lang" id="popLangName"></span>
                                 <span class="pop-trans" id="popTrans"></span>
+                                <span class="pop-en" id="popGloss"></span>
                             </div>
-                            <div class="pop-lemma" id="popLemma"></div>
-                            <div class="pop-gloss" id="popGloss" hidden></div>
+                            <div class="pop-chips" id="popChips"></div>
+                            <div class="pop-ctx" id="popCtx"></div>
                             <div class="pop-actions">
-                                <button type="button" class="pop-btn" id="popSpeakBtn">🔊 <span data-i18n="demo.speak">Pronounce</span></button>
-                                <button type="button" class="pop-btn accent" id="popSaveBtn">★ <span data-i18n="demo.save">Save word</span></button>
+                                <button type="button" class="pop-btn accent" id="popSaveBtn"><span data-i18n="demo.save">Save word</span></button>
+                                <button type="button" class="pop-btn" id="popPhraseBtn"><span data-i18n="demo.phrase">Phrase</span></button>
+                                <button type="button" class="pop-btn" id="popGlossBtn"><span data-i18n="demo.glossary">Glossary</span></button>
                             </div>
                         </div>
 

@@ -25,6 +25,8 @@ const I18N = {
         "demo.autopause": "Auto-pause on lookup",
         "demo.speak": "Pronounce",
         "demo.save": "Save word",
+    "demo.phrase": "Phrase",
+    "demo.glossary": "Glossary",
         "demo.saved": "Saved ✓",
         "demo.hover": "Open card on hover",
         "demo.play": "Play / Pause",
@@ -94,6 +96,8 @@ const I18N = {
         "demo.autopause": "Автопауза при переводе",
         "demo.speak": "Озвучить",
         "demo.save": "В словарь",
+    "demo.phrase": "Фразу",
+    "demo.glossary": "Глоссарий",
         "demo.saved": "Сохранено ✓",
         "demo.hover": "Открывать карточку при наведении",
         "demo.play": "Пуск / Пауза",
@@ -163,6 +167,8 @@ const I18N = {
         "demo.autopause": "Автопауза при перекладі",
         "demo.speak": "Озвучити",
         "demo.save": "У словник",
+    "demo.phrase": "Фразу",
+    "demo.glossary": "Глосарій",
         "demo.saved": "Збережено ✓",
         "demo.hover": "Відкривати картку при наведенні",
         "demo.play": "Пуск / Пауза",
@@ -232,6 +238,8 @@ const I18N = {
         "demo.autopause": "Autopaus vid uppslag",
         "demo.speak": "Uttala",
         "demo.save": "Spara ord",
+    "demo.phrase": "Frasen",
+    "demo.glossary": "Ordlista",
         "demo.saved": "Sparat ✓",
         "demo.hover": "Öppna kort vid hovring",
         "demo.play": "Spela / Pausa",
@@ -731,34 +739,46 @@ function openWordPopover(wordItem, wordBtn) {
     const posLabel = (POS_LABEL[wordItem.pos] || {})[uiLang] || wordItem.pos;
 
     $("popWord").textContent = cleanWord;
-    $("popPos").textContent = posLabel;
-    $("popLangName").textContent = UI_LANG_NAME[uiLang] || uiLang;
-    $("popTrans").textContent = translation;
-
-    // Начальная форма: «лемма (часть речи) = перевод»
-    const lemmaEl = $("popLemma");
-    lemmaEl.textContent = "";
     const hasLemma = wordItem.lemma && wordItem.lemma.toLowerCase() !== cleanWord.toLowerCase();
-    lemmaEl.hidden = !hasLemma;
-    if (hasLemma) {
-        const label = document.createElement("span");
-        label.className = "pop-lemma-lbl";
-        label.textContent = `${t("demo.base")}: `;
-        const b = document.createElement("b");
-        b.textContent = wordItem.lemma;
-        lemmaEl.append(label, b, document.createTextNode(` (${posLabel}) = ${translation}`));
-    }
+    $("popPos").textContent = posLabel;
+    $("popLemma").textContent = hasLemma ? ` · ${t("demo.base")}: ${wordItem.lemma}` : "";
+    $("popGloss").textContent = uiLang !== "en" ? wordItem.tr.en : "";
 
-    // Английское определение (Wiktionary): как в расширении — только если язык видео и язык перевода не английские
-    const showGloss = Boolean(wordItem.gloss) && clip.code !== "en" && uiLang !== "en";
-    $("popGloss").hidden = !showGloss;
-    $("popGloss").textContent = showGloss ? `📖 ${wordItem.gloss}` : "";
+    // Meanings as chips, as in the extension card: a click picks the one to show and save
+    const meanings = translation.split(" / ");
+    const chips = $("popChips");
+    const pick = (term) => {
+        activeWordObj.picked = term;
+        $("popTrans").textContent = term;
+        [...chips.children].forEach((c) => c.classList.toggle("on", c.textContent === term));
+        const saved = savedSessionWords.find((x) => x.word.toLowerCase() === cleanWord.toLowerCase() && x.lang === clip.code);
+        if (saved) { saved.translation = term; renderSavedList(); }
+    };
+    chips.textContent = "";
+    if (meanings.length > 1) meanings.forEach((term) => {
+        const c = document.createElement("button");
+        c.type = "button";
+        c.textContent = term;
+        c.addEventListener("click", () => pick(term));
+        chips.appendChild(c);
+    });
+    pick(meanings[0]);
+
+    const line = wordBtn ? wordBtn.parentElement.textContent.replace(/\s+/g, " ").trim() : "";
+    const at = line.indexOf(cleanWord);
+    const mark = document.createElement("mark");
+    mark.textContent = cleanWord;
+    $("popCtx").textContent = "";
+    if (at >= 0) $("popCtx").append(line.slice(0, at), mark, line.slice(at + cleanWord.length));
+    activeWordObj.line = line;
+    $("popPhraseBtn").disabled = false;
+    $("popGlossBtn").classList.remove("on");
 
     const alreadySaved = savedSessionWords.some(
         (s) => s.word.toLowerCase() === cleanWord.toLowerCase() && s.lang === clip.code
     );
     const saveBtn = $("popSaveBtn");
-    saveBtn.textContent = alreadySaved ? t("demo.saved") : `★ ${t("demo.save")}`;
+    saveBtn.textContent = alreadySaved ? t("demo.saved") : t("demo.save");
     saveBtn.disabled = alreadySaved;
 
     $("wordPopover").hidden = false;
@@ -861,7 +881,7 @@ $("popSaveBtn").addEventListener("click", () => {
     if (!exists) {
         savedSessionWords.unshift({
             word: cleanWord,
-            translation: activeWordObj.tr[uiLang] || activeWordObj.tr.en,
+            translation: activeWordObj.picked,
             lang: activeWordObj.langCode,
             locale: activeWordObj.locale,
         });
@@ -870,6 +890,15 @@ $("popSaveBtn").addEventListener("click", () => {
     $("popSaveBtn").textContent = t("demo.saved");
     $("popSaveBtn").disabled = true;
 });
+
+$("popPhraseBtn").addEventListener("click", () => {
+    if (!activeWordObj || !activeWordObj.line) return;
+    const line = curClip().lines.find((l) => l.words.some((w) => w.w === activeWordObj.w));
+    savedSessionWords.unshift({ word: activeWordObj.line, translation: line ? line.trans[uiLang] || line.trans.en : "", lang: activeWordObj.langCode, locale: activeWordObj.locale });
+    renderSavedList();
+    $("popPhraseBtn").disabled = true;
+});
+$("popGlossBtn").addEventListener("click", () => $("popGlossBtn").classList.toggle("on"));
 
 // Демо идёт только пока плеер на экране
 if ("IntersectionObserver" in window) {
