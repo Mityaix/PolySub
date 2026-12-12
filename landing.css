@@ -422,11 +422,11 @@ body {
 .ps-popover {
     align-self: center;
     width: min(340px, 100%);
-    background: rgba(24, 24, 24, 0.96);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 12px;
+    background: var(--ps-elevated);
+    border: 1px solid var(--ps-border-strong);
+    border-radius: var(--ps-radius);
     padding: 12px 14px;
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+    box-shadow: var(--ps-shadow);
     margin: 10px 0;
     z-index: 5;
 }
@@ -445,7 +445,7 @@ body {
 .pop-word {
     font-size: 17px;
     font-weight: 700;
-    color: #ffffff;
+    color: var(--ps-text);
 }
 
 .pop-pos {

@@ -26,6 +26,7 @@
   --ps-radius: 10px;
   --ps-radius-lg: 14px;
   --ps-shadow: 0 6px 24px rgba(0, 0, 0, .45);
+  --ps-scrim: rgba(0, 0, 0, .6);
   --ps-sp-1: 4px; --ps-sp-2: 8px; --ps-sp-3: 12px; --ps-sp-4: 16px; --ps-sp-5: 24px; --ps-sp-6: 32px;
   --ps-font: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --ps-fs-sm: 12px; --ps-fs: 14px; --ps-fs-lg: 18px; --ps-fs-xl: 28px;
@@ -40,6 +41,7 @@
   --ps-text: #2a1c14; --ps-text-2: #5b4636; --ps-text-muted: #7d6a57;
   --ps-accent: #6a3d26; --ps-accent-strong: #52301d; --ps-on-accent: #fbf4e2;
   --ps-shadow: 0 6px 24px rgba(60, 35, 15, .14);
+  --ps-scrim: rgba(42, 28, 20, .45);
   --ps-hover: #f1e6cc; --ps-inset: #f4ead4;
   --ps-accent-soft: rgba(106, 61, 38, .12);
   --ps-ok: #059669; --ps-warn: #946200; --ps-err: #dc2626; --ps-info: #2563eb;

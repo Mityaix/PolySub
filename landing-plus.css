@@ -122,13 +122,13 @@ body{letter-spacing:-.003em}
 
 /* ---------- Карточка слова в демо: как в расширении ---------- */
 .pop-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 8px; }
-.pop-lang { color: #8a8a8a; font-size: 12px; flex: none; }
-.pop-row .pop-trans { margin: 0; color: #fbbf24; font-size: 16px; font-weight: 600; text-align: right; }
-.pop-lemma { margin-top: 7px; font-size: 12.5px; color: #b3b3b3; }
+.pop-lang { color: var(--ps-text-muted); font-size: 12px; flex: none; }
+.pop-row .pop-trans { margin: 0; color: var(--ps-accent); font-size: 16px; font-weight: 600; text-align: right; }
+.pop-lemma { margin-top: 7px; font-size: 12.5px; color: var(--ps-text-2); }
 .pop-lemma[hidden], .pop-gloss[hidden] { display: none; }
-.pop-lemma-lbl { color: #8a8a8a; }
-.pop-lemma b { color: #f1f1f1; font-weight: 600; }
-.pop-gloss { margin-top: 6px; font-size: 12.5px; color: #b3b3b3; }
+.pop-lemma-lbl { color: var(--ps-text-muted); }
+.pop-lemma b { color: var(--ps-text); font-weight: 600; }
+.pop-gloss { margin-top: 6px; font-size: 12.5px; color: var(--ps-text-2); }
 .pop-btn:disabled { opacity: .5; cursor: default; }
 .progress-track { cursor: pointer; position: relative; }
 .progress-track:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
