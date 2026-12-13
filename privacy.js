@@ -38,7 +38,11 @@ const I18N = {
         "pp.s3.l5.d": "rezka.ag, hdrezka.ag, rezka.cc, hdrezka.cc: finds the subtitle file the player loads, including when you switch the subtitle language in the player.",
         "pp.s3.l6.n": "TED",
         "pp.s3.l6.d": "ted.com: finds the subtitle track the player uses and, if there is none, reads the caption text the player shows on screen.",
-        "pp.s3.p2": "On SVT Play, SVT Barn, UR Play, HDrezka and TED, and on sites you enable yourself, the extension observes the page's own network requests (fetch/XHR) only to recognise subtitle files and links to them. Everything else in those responses is ignored, and is neither stored nor sent anywhere. PolySub does not read forms, passwords, messages, cookies or any other part of these sites, and does not collect your browsing history.",
+        "pp.s3.l7.n": "Kinogo",
+        "pp.s3.l7.d": "kinogo.ec: finds the subtitle file the player loads.",
+        "pp.s3.l8.n": "Cinemar",
+        "pp.s3.l8.d": "cinemar.cc: finds the subtitle file the player loads.",
+        "pp.s3.p2": "On SVT Play, SVT Barn, UR Play, HDrezka, TED, Kinogo and Cinemar, and on sites you enable yourself, the extension observes the page's own network requests (fetch/XHR) only to recognise subtitle files and links to them. Everything else in those responses is ignored, and is neither stored nor sent anywhere. PolySub does not read forms, passwords, messages, cookies or any other part of these sites, and does not collect your browsing history.",
         // </sync:pp-s3>
         "pp.s4.t": "What is stored on your device",
         "pp.s4.p1": "Everything below is kept in chrome.storage.local inside your browser profile.",
@@ -77,7 +81,7 @@ const I18N = {
         "pp.s6.l1.d": "saves settings and vocabulary locally.",
         "pp.s6.l2.n": "Sites where PolySub runs",
         // <sync:pp-s6 en>
-        "pp.s6.l2.d": "YouTube, SVT Play, SVT Barn, UR Play, HDrezka and TED domains (see above): needed to show subtitles over the video.",
+        "pp.s6.l2.d": "YouTube, SVT Play, SVT Barn, UR Play, HDrezka, TED, Kinogo and Cinemar domains (see above): needed to show subtitles over the video.",
         // </sync:pp-s6>
         "pp.s6.l3.n": "Translation services",
         "pp.s6.l3.d": "translate.googleapis.com, api.mymemory.translated.net, en.wiktionary.org: needed for translation and dictionary lookups.",
@@ -148,7 +152,11 @@ const I18N = {
         "pp.s3.l5.d": "rezka.ag, hdrezka.ag, rezka.cc, hdrezka.cc: находит файл субтитров, который загружает плеер, в том числе при смене языка субтитров в плеере.",
         "pp.s3.l6.n": "TED",
         "pp.s3.l6.d": "ted.com: находит дорожку субтитров, которую использует плеер, а если её нет — читает текст субтитров, который плеер показывает на экране.",
-        "pp.s3.p2": "На SVT Play, SVT Barn, UR Play, HDrezka и TED, а также на включённых вами сайтах расширение наблюдает за сетевыми запросами самой страницы (fetch/XHR) только для того, чтобы распознать файлы субтитров и ссылки на них. Всё остальное в этих ответах игнорируется, не сохраняется и никуда не отправляется. PolySub не читает формы, пароли, сообщения, cookie и другие части этих сайтов и не собирает историю вашего просмотра сайтов.",
+        "pp.s3.l7.n": "Kinogo",
+        "pp.s3.l7.d": "kinogo.ec: находит файл субтитров, который загружает плеер.",
+        "pp.s3.l8.n": "Cinemar",
+        "pp.s3.l8.d": "cinemar.cc: находит файл субтитров, который загружает плеер.",
+        "pp.s3.p2": "На SVT Play, SVT Barn, UR Play, HDrezka, TED, Kinogo и Cinemar, а также на включённых вами сайтах расширение наблюдает за сетевыми запросами самой страницы (fetch/XHR) только для того, чтобы распознать файлы субтитров и ссылки на них. Всё остальное в этих ответах игнорируется, не сохраняется и никуда не отправляется. PolySub не читает формы, пароли, сообщения, cookie и другие части этих сайтов и не собирает историю вашего просмотра сайтов.",
         // </sync:pp-s3>
         "pp.s4.t": "Что хранится на вашем устройстве",
         "pp.s4.p1": "Всё перечисленное ниже хранится в chrome.storage.local внутри вашего профиля браузера.",
@@ -187,7 +195,7 @@ const I18N = {
         "pp.s6.l1.d": "локальное сохранение настроек и словаря.",
         "pp.s6.l2.n": "Сайты, на которых работает PolySub",
         // <sync:pp-s6 ru>
-        "pp.s6.l2.d": "домены YouTube, SVT Play, SVT Barn, UR Play, HDrezka и TED (см. выше): нужны для показа субтитров поверх видео.",
+        "pp.s6.l2.d": "домены YouTube, SVT Play, SVT Barn, UR Play, HDrezka, TED, Kinogo и Cinemar (см. выше): нужны для показа субтитров поверх видео.",
         // </sync:pp-s6>
         "pp.s6.l3.n": "Сервисы перевода",
         "pp.s6.l3.d": "translate.googleapis.com, api.mymemory.translated.net, en.wiktionary.org: нужны для перевода и словарных запросов.",
@@ -258,7 +266,11 @@ const I18N = {
         "pp.s3.l5.d": "rezka.ag, hdrezka.ag, rezka.cc, hdrezka.cc: знаходить файл субтитрів, який завантажує плеєр, зокрема під час зміни мови субтитрів у плеєрі.",
         "pp.s3.l6.n": "TED",
         "pp.s3.l6.d": "ted.com: знаходить доріжку субтитрів, яку використовує плеєр, а якщо її немає — читає текст субтитрів, який плеєр показує на екрані.",
-        "pp.s3.p2": "На SVT Play, SVT Barn, UR Play, HDrezka і TED, а також на ввімкнених вами сайтах розширення спостерігає за мережевими запитами самої сторінки (fetch/XHR) лише для того, щоб розпізнати файли субтитрів і посилання на них. Усе інше в цих відповідях ігнорується, не зберігається і нікуди не надсилається. PolySub не читає форми, паролі, повідомлення, cookie та інші частини цих сайтів і не збирає історію ваших переглядів.",
+        "pp.s3.l7.n": "Kinogo",
+        "pp.s3.l7.d": "kinogo.ec: знаходить файл субтитрів, який завантажує плеєр.",
+        "pp.s3.l8.n": "Cinemar",
+        "pp.s3.l8.d": "cinemar.cc: знаходить файл субтитрів, який завантажує плеєр.",
+        "pp.s3.p2": "На SVT Play, SVT Barn, UR Play, HDrezka, TED, Kinogo і Cinemar, а також на ввімкнених вами сайтах розширення спостерігає за мережевими запитами самої сторінки (fetch/XHR) лише для того, щоб розпізнати файли субтитрів і посилання на них. Усе інше в цих відповідях ігнорується, не зберігається і нікуди не надсилається. PolySub не читає форми, паролі, повідомлення, cookie та інші частини цих сайтів і не збирає історію ваших переглядів.",
         // </sync:pp-s3>
         "pp.s4.t": "Що зберігається на вашому пристрої",
         "pp.s4.p1": "Усе перелічене нижче зберігається в chrome.storage.local усередині вашого профілю браузера.",
@@ -297,7 +309,7 @@ const I18N = {
         "pp.s6.l1.d": "локальне збереження налаштувань і словника.",
         "pp.s6.l2.n": "Сайти, на яких працює PolySub",
         // <sync:pp-s6 uk>
-        "pp.s6.l2.d": "домени YouTube, SVT Play, SVT Barn, UR Play, HDrezka і TED (див. вище): потрібні для показу субтитрів поверх відео.",
+        "pp.s6.l2.d": "домени YouTube, SVT Play, SVT Barn, UR Play, HDrezka, TED, Kinogo і Cinemar (див. вище): потрібні для показу субтитрів поверх відео.",
         // </sync:pp-s6>
         "pp.s6.l3.n": "Сервіси перекладу",
         "pp.s6.l3.d": "translate.googleapis.com, api.mymemory.translated.net, en.wiktionary.org: потрібні для перекладу та словникових запитів.",
@@ -368,7 +380,11 @@ const I18N = {
         "pp.s3.l5.d": "rezka.ag, hdrezka.ag, rezka.cc, hdrezka.cc: hittar undertextfilen som spelaren laddar, även när du byter undertextspråk i spelaren.",
         "pp.s3.l6.n": "TED",
         "pp.s3.l6.d": "ted.com: hittar undertextspåret som spelaren använder och läser, om inget finns, undertexten som spelaren visar på skärmen.",
-        "pp.s3.p2": "På SVT Play, SVT Barn, UR Play, HDrezka och TED, samt på webbplatser du själv slår på, tittar tillägget på sidans egna nätverksanrop (fetch/XHR) bara för att känna igen undertextfiler och länkar till dem. Allt annat i svaren ignoreras och varken sparas eller skickas någonstans. PolySub läser inte formulär, lösenord, meddelanden, cookies eller andra delar av webbplatserna och samlar inte in din surfhistorik.",
+        "pp.s3.l7.n": "Kinogo",
+        "pp.s3.l7.d": "kinogo.ec: hittar undertextfilen som spelaren laddar.",
+        "pp.s3.l8.n": "Cinemar",
+        "pp.s3.l8.d": "cinemar.cc: hittar undertextfilen som spelaren laddar.",
+        "pp.s3.p2": "På SVT Play, SVT Barn, UR Play, HDrezka, TED, Kinogo och Cinemar, samt på webbplatser du själv slår på, tittar tillägget på sidans egna nätverksanrop (fetch/XHR) bara för att känna igen undertextfiler och länkar till dem. Allt annat i svaren ignoreras och varken sparas eller skickas någonstans. PolySub läser inte formulär, lösenord, meddelanden, cookies eller andra delar av webbplatserna och samlar inte in din surfhistorik.",
         // </sync:pp-s3>
         "pp.s4.t": "Vad som lagras på din enhet",
         "pp.s4.p1": "Allt nedan sparas i chrome.storage.local i din webbläsarprofil.",
@@ -407,7 +423,7 @@ const I18N = {
         "pp.s6.l1.d": "sparar inställningar och ordförråd lokalt.",
         "pp.s6.l2.n": "Webbplatser där PolySub körs",
         // <sync:pp-s6 sv>
-        "pp.s6.l2.d": "domäner för YouTube, SVT Play, SVT Barn, UR Play, HDrezka och TED (se ovan): behövs för att visa undertexter över videon.",
+        "pp.s6.l2.d": "domäner för YouTube, SVT Play, SVT Barn, UR Play, HDrezka, TED, Kinogo och Cinemar (se ovan): behövs för att visa undertexter över videon.",
         // </sync:pp-s6>
         "pp.s6.l3.n": "Översättningstjänster",
         "pp.s6.l3.d": "translate.googleapis.com, api.mymemory.translated.net, en.wiktionary.org: behövs för översättning och ordboksuppslag.",
@@ -452,7 +468,7 @@ const I18N = {
 const SECTIONS = [
     { id: "s1", items: ["l1", "l2", "l3", "l4", "l5"] },
     { id: "s2", p: ["p1"] },
-    { id: "s3", p: ["p1"], nd: [/*sync:pp-nd*/"l1", "l2", "l3", "l4", "l5", "l6"/*end*/], tail: ["p2"] },
+    { id: "s3", p: ["p1"], nd: [/*sync:pp-nd*/"l1", "l2", "l3", "l4", "l5", "l6", "l7", "l8"/*end*/], tail: ["p2"] },
     { id: "s4", p: ["p1"], nd: ["l1", "l2", "l3", "l4", "l5", "l6"], tail: ["p2"] },
     { id: "s5", p: ["p1"], nd: ["l1", "l2", "l3", "l4", "l5", "l6", "l7"], tail: ["p2"] },
     { id: "s6", nd: ["l1", "l2", "l6", "l3", "l4", "l5"] },
