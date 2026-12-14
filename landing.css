@@ -879,3 +879,4 @@ body {
     .brand-name { display: none; }
     .header-controls .btn { padding: 0 10px; }
 }
+.brand-name .acc { color: var(--ps-accent); }

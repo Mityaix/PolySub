@@ -1,5 +1,5 @@
 "use strict";
-// PolySub landing/theme.js — тема сайта: выбирает её до первой отрисовки и вешает переключатель на #themeBtn.
+// UnderSub landing/theme.js — тема сайта: выбирает её до первой отрисовки и вешает переключатель на #themeBtn.
 // Общий для index.html и privacy.html (подключается в <head> без defer, поэтому тема выставляется до показа страницы).
 // Выбор хранится в localStorage под ключом polysub.theme; без сохранённого выбора берётся тема системы (prefers-color-scheme).
 // Кнопка использует компонент .ps-theme-toggle из tokens.css; смена темы — круговое раскрытие от кнопки (View Transitions),
